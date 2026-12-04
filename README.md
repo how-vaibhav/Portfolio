@@ -265,5 +265,4 @@ Generates a minified production build in `frontend/dist/`.
 
 ## License
 
-Crafted with dedication by **Vaibhav Tiwari** ([@how-vaibhav](https://github.com/how-vaibhav)).  
 Released under the [MIT License](LICENSE).
