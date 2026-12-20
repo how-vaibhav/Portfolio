@@ -129,7 +129,7 @@
 /* ── Mobile Polish & Viewport Stabilization ───────────────────────────── */
 @media (max-width: 768px) {
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
   }
 

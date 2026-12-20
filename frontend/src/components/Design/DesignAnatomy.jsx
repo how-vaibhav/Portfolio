@@ -442,6 +442,7 @@ export default function DesignAnatomy() {
   const sectionRef    = useRef(null);
   const [isVisible, setIsVisible]       = useState(false);
   const [activeNodeId, setActiveNodeId] = useState(null);
+  const [isCompact, setIsCompact] = useState(typeof window !== 'undefined' && window.innerWidth <= 959);
   const [mobileIndex, setMobileIndex]   = useState(0);
   const [lightboxNode, setLightboxNode] = useState(null); // Fullscreen uncropped HD modal
 
@@ -515,6 +516,13 @@ export default function DesignAnatomy() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const handleResize = () => setIsCompact(window.innerWidth <= 959);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -542,7 +550,7 @@ export default function DesignAnatomy() {
       <svg
         className="anatomy-laser-svg"
         viewBox="0 0 1200 900"
-        preserveAspectRatio="xMidYMid meet"
+        preserveAspectRatio={isCompact ? 'none' : 'xMidYMid meet'}
         style={{
           position: 'absolute',
           inset: 0,
@@ -680,7 +688,7 @@ export default function DesignAnatomy() {
         })}
       </svg>
 
-      {/* ─── DESKTOP SCATTERED STAGE (Min-Width 960px) ─── */}
+      {/* ─── RESPONSIVE SCATTERED STAGE ─── */}
       <div
         className="anatomy-desktop-stage"
         style={{
@@ -705,61 +713,99 @@ export default function DesignAnatomy() {
             0%, 100% { opacity: 0.78; }
             50%      { opacity: 1; }
           }
-          @keyframes anatomyMobileTextIn {
-            from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
-          }
-
           .artistic-ambient-doodle {
             animation: doodleFloatSlow 6s ease-in-out infinite, doodlePulseSoft 4s ease-in-out infinite;
             will-change: transform, opacity;
           }
           @media (max-width: 1200px) {
-            .hero-perimeter-flank {
-              display: none !important;
-            }
+            .hero-perimeter-flank { display: none !important; }
           }
           @media (max-width: 959px) {
-            .hero-perimeter-framing {
-              display: none !important;
-            }
+            .hero-perimeter-framing { display: none !important; }
             .anatomy-section-root {
               min-height: 0 !important;
               padding: 28px 0 44px !important;
             }
             .anatomy-desktop-stage {
-              display: none !important;
+              max-width: 100% !important;
+              min-height: clamp(620px, 78vw, 860px) !important;
+              padding: 0 !important;
             }
-            .anatomy-mobile-grid {
-              display: flex !important;
+            .anatomy-scatter-card--top-left {
+              top: 30px !important;
+              left: 4px !important;
+              right: auto !important;
             }
-            .anatomy-laser-svg {
-              display: none !important;
+            .anatomy-scatter-card--top-center {
+              top: 30px !important;
+              left: 50% !important;
+              right: auto !important;
+              transform: translateX(-50%) !important;
             }
-          }
-          @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-title,
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-hint,
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-specimen {
-              animation: anatomyMobileTextIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+            .anatomy-scatter-card--top-right {
+              top: 30px !important;
+              left: auto !important;
+              right: 4px !important;
             }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-hint {
-              animation-delay: 100ms;
+            .anatomy-scatter-card--bottom-left {
+              bottom: 64px !important;
+              left: 4px !important;
+              right: auto !important;
             }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button {
-              animation: anatomyMobileTextIn 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+            .anatomy-scatter-card--bottom-mid-left {
+              bottom: 64px !important;
+              left: 37.5% !important;
+              right: auto !important;
+              transform: translateX(-50%) !important;
             }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(2) { animation-delay: 35ms; }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(3) { animation-delay: 70ms; }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(4) { animation-delay: 105ms; }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(5) { animation-delay: 140ms; }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(6) { animation-delay: 175ms; }
-            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(7) { animation-delay: 210ms; }
+            .anatomy-scatter-card--bottom-mid-right {
+              bottom: 64px !important;
+              left: 62.5% !important;
+              right: auto !important;
+              transform: translateX(-50%) !important;
+            }
+            .anatomy-scatter-card--bottom-right {
+              bottom: 64px !important;
+              left: auto !important;
+              right: 4px !important;
+            }
+            .anatomy-scatter-title {
+              top: 50% !important;
+              width: 100%;
+              padding: 0 6px;
+            }
+            .anatomy-scatter-title h1 {
+              font-size: clamp(2rem, 9.5vw, 3.8rem) !important;
+              white-space: nowrap;
+            }
+            .anatomy-desktop-stage [data-node-id] {
+              box-sizing: border-box !important;
+              border-radius: 14px !important;
+            }
+            .anatomy-scatter-card--top-left [data-node-id],
+            .anatomy-scatter-card--top-center [data-node-id],
+            .anatomy-scatter-card--top-right [data-node-id] {
+              width: clamp(100px, 18vw, 160px) !important;
+              padding: 8px !important;
+            }
+            .anatomy-scatter-card--bottom-left [data-node-id],
+            .anatomy-scatter-card--bottom-mid-left [data-node-id],
+            .anatomy-scatter-card--bottom-mid-right [data-node-id],
+            .anatomy-scatter-card--bottom-right [data-node-id] {
+              width: clamp(72px, 21vw, 95px) !important;
+              padding: 6px !important;
+            }
+            .anatomy-desktop-stage [data-node-id] h3 {
+              font-size: clamp(8px, 1.8vw, 15px) !important;
+              line-height: 1.15 !important;
+              margin-bottom: 6px !important;
+              padding-right: 10px !important;
+            }
           }
         `}</style>
 
         {/* ─── CARD 1: Top Left (H - Hierarchy & Height) ─── */}
-        <div style={{ position: 'absolute', top: '40px', left: '40px', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--top-left" style={{ position: 'absolute', top: '40px', left: '40px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[0]}
             activeNodeId={activeNodeId}
@@ -771,7 +817,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 2: Top Center (V - Vector Craft & Volume) ─── */}
-        <div style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--top-center" style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[1]}
             activeNodeId={activeNodeId}
@@ -783,7 +829,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 3: Top Right (B - Baseline & Bold Stems) ─── */}
-        <div style={{ position: 'absolute', top: '40px', right: '40px', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--top-right" style={{ position: 'absolute', top: '40px', right: '40px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[2]}
             activeNodeId={activeNodeId}
@@ -796,6 +842,7 @@ export default function DesignAnatomy() {
 
         {/* ─── CENTRAL HERO TYPOGRAPHY: "HowVaibhav" (Artistic Display Typeface) ─── */}
         <div
+          className="anatomy-scatter-title"
           style={{
             position: 'absolute',
             top: '50%',
@@ -898,7 +945,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 4: Bottom Left (O - Optical Balance & Orbit) ─── */}
-        <div style={{ position: 'absolute', bottom: '40px', left: '20px', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-left" style={{ position: 'absolute', bottom: '40px', left: '20px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[3]}
             activeNodeId={activeNodeId}
@@ -910,7 +957,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 5: Bottom Mid-Left (W - Weight & White Space) ─── */}
-        <div style={{ position: 'absolute', bottom: '25px', left: '29%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-left" style={{ position: 'absolute', bottom: '25px', left: '29%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[4]}
             activeNodeId={activeNodeId}
@@ -922,7 +969,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 6: Bottom Mid-Right (I - Identity & Ink Precision) ─── */}
-        <div style={{ position: 'absolute', bottom: '25px', left: '71%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-right" style={{ position: 'absolute', bottom: '25px', left: '71%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[5]}
             activeNodeId={activeNodeId}
@@ -934,7 +981,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 7: Bottom Right (A - Architecture & Apex) ─── */}
-        <div style={{ position: 'absolute', bottom: '40px', right: '20px', zIndex: 25 }}>
+        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-right" style={{ position: 'absolute', bottom: '40px', right: '20px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[6]}
             activeNodeId={activeNodeId}
@@ -1125,9 +1172,9 @@ export default function DesignAnatomy() {
         </div>
       </div>
 
-      {/* ─── MOBILE RESPONSIVE INTERACTIVE SPECIMEN DECK ─── */}
+      {/* ─── RESPONSIVE INTERACTIVE SPECIMEN DECK ─── */}
       <div
-        className={`anatomy-mobile-grid${isVisible ? ' is-visible' : ''}`}
+        className="anatomy-mobile-grid"
         style={{
           display: 'none',
           flexDirection: 'column',

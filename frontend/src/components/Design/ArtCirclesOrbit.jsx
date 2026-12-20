@@ -33,6 +33,8 @@ export default function ArtCirclesOrbit() {
 
   const total = ART_CIRCLES_PROJECTS.length; // 35 exhibits
   const stepAngle = 360 / total;             // 18 degrees per tile
+  // Leave a pinned dwell after the final phone exhibit before the stage exits.
+  const scrollProgressEnd = isMobile ? 0.85 : 1;
 
   // Track window resize
   useEffect(() => {
@@ -74,13 +76,13 @@ export default function ArtCirclesOrbit() {
       const rect = runwayRef.current.getBoundingClientRect();
       const currentScrollY = window.scrollY;
       const sectionTop = currentScrollY + rect.top;
-      const scrollableDistance = runwayRef.current.offsetHeight - window.innerHeight;
+      const scrollableDistance = (runwayRef.current.offsetHeight - window.innerHeight) * scrollProgressEnd;
       if (scrollableDistance > 0) {
         const targetScrollY = sectionTop + (clamped / (total - 1)) * scrollableDistance;
         window.scrollTo({ top: targetScrollY, behavior: 'instant' });
       }
     }
-  }, [total]);
+  }, [scrollProgressEnd, total]);
 
   // Intelligently cycle through projects in selected category according to each design
   const filterByCategory = useCallback((cat) => {
@@ -117,7 +119,7 @@ export default function ArtCirclesOrbit() {
     const handleScroll = () => {
       if (!runwayRef.current) return;
       const rect = runwayRef.current.getBoundingClientRect();
-      const scrollableDistance = runwayRef.current.offsetHeight - window.innerHeight;
+      const scrollableDistance = (runwayRef.current.offsetHeight - window.innerHeight) * scrollProgressEnd;
       if (scrollableDistance <= 0) return;
 
       const scrolled = -rect.top;
@@ -143,7 +145,7 @@ export default function ArtCirclesOrbit() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [total]);
+  }, [scrollProgressEnd, total]);
 
   // Active Wheel Step-Controller: 1 Scroll Gesture = 1 Next Design Advance
   useEffect(() => {
@@ -1127,6 +1129,27 @@ export default function ArtCirclesOrbit() {
                   NEXT ›
                 </button>
               </div>
+              {activeIndex >= 2 && activeIndex < total - 1 && (
+                <button
+                  type="button"
+                  onClick={() => goToIndex(total - 1)}
+                  style={{
+                    background: 'rgba(204, 255, 0, 0.1)',
+                    color: '#CCFF00',
+                    border: '1px solid rgba(204, 255, 0, 0.45)',
+                    borderRadius: '999px',
+                    padding: '9px 16px',
+                    fontFamily: "'Space Grotesk', monospace",
+                    fontSize: '10px',
+                    fontWeight: 900,
+                    letterSpacing: '0.06em',
+                    cursor: 'pointer',
+                    minHeight: '40px',
+                  }}
+                >
+                  SKIP TO LAST EXHIBIT ↗
+                </button>
+              )}
             </div>
           ) : (
             /* ── DESKTOP TRIPTYCH (Original 3-Column Studio Layout) ── */
@@ -1305,6 +1328,27 @@ export default function ArtCirclesOrbit() {
                 >
                   <span style={{ transform: 'translateY(-0.5px)' }}>↗</span>
                 </button>
+                {activeIndex >= 2 && activeIndex < total - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => goToIndex(total - 1)}
+                    style={{
+                      background: 'rgba(204, 255, 0, 0.1)',
+                      color: '#CCFF00',
+                      border: '1px solid rgba(204, 255, 0, 0.45)',
+                      borderRadius: '999px',
+                      padding: '8px 14px',
+                      fontFamily: "'Space Grotesk', monospace",
+                      fontSize: '9px',
+                      fontWeight: 900,
+                      letterSpacing: '0.05em',
+                      cursor: 'pointer',
+                      minHeight: '36px',
+                    }}
+                  >
+                    SKIP TO LAST EXHIBIT ↗
+                  </button>
+                )}
 
                 {/* Bottom Horizontal Rule Line */}
                 <div style={{ width: '100%', height: '1px', background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 20%, rgba(255, 255, 255, 0.22) 80%, transparent 100%)' }} />
