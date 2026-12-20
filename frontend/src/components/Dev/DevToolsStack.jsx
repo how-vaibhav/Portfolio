@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Marquee } from '../ui/marquee';
 import { PixelImage } from '../ui/pixel-image';
@@ -236,10 +236,6 @@ export default function DevToolsStack() {
   
   // Marquee overlay moves up in opposition for a dynamic 3D feel
   const marqueeY = useTransform(scrollYProgress, [0, 1], ['8%', '-8%']);
-
-  useEffect(() => {
-    // Only necessary internal effects
-  }, []);
 
   return (
     <section

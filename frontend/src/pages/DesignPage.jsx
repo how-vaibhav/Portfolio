@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useModeTransition } from '../context/ModeTransitionContext';
 import DesignAnatomy from '../components/Design/DesignAnatomy';
 import HowVaibhavStory from '../components/Design/HowVaibhavStory';
 import ArtCirclesOrbit from '../components/Design/ArtCirclesOrbit';
+import DevContactCta from '../components/Dev/DevContactCta';
 
 import { soundFX } from '../components/Design/soundFX';
 import '../components/Design/design.css';
@@ -19,6 +20,19 @@ import '../components/Design/design.css';
 export default function DesignPage() {
   const { transitionTo } = useModeTransition();
   const [devBtnHovered, setDevBtnHovered] = useState(false);
+  const footerRef = useRef(null);
+  const [footerHeight, setFooterHeight] = useState(0);
+
+  useEffect(() => {
+    if (!footerRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setFooterHeight(entry.contentRect.height);
+      }
+    });
+    observer.observe(footerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-Desktop Mode: Force Desktop Mode on mobile phones/tablets for Design Mode
   useEffect(() => {
@@ -98,7 +112,17 @@ export default function DesignPage() {
 
   return (
     <div className="design-page-root">
-      <main style={{ position: 'relative', zIndex: 10 }}>
+      <main
+        style={{
+          position: 'relative',
+          zIndex: 10,
+          backgroundColor: '#07080B',
+          backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          backgroundPosition: '0 0',
+          backgroundAttachment: 'fixed',
+        }}
+      >
         {/* Semantic H1 for SEO crawlers and assistive accessibility */}
         <h1
           style={{
@@ -128,6 +152,22 @@ export default function DesignPage() {
         {/* Bottom Spacing */}
         <div style={{ height: "40px" }} />
       </main>
+
+      {/* Spacer allows the fixed contact footer to reveal as the page scrolls past it. */}
+      <div id="design-contact" style={{ height: `${footerHeight}px`, width: '100%', pointerEvents: 'none' }} />
+
+      <div
+        ref={footerRef}
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          width: '100%',
+          zIndex: 0,
+        }}
+      >
+        <DevContactCta />
+      </div>
 
       {/* Floating Bottom-Right DEV Mode Switch Button — Precision Cyber Green Emblem */}
       <aside

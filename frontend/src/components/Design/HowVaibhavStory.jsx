@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { soundFX } from './soundFX';
 
 /**
@@ -175,6 +175,29 @@ export default function HowVaibhavStory() {
   const [polaroidHovered, setPolaroidHovered] = useState(false);
   const [hoveredTool, setHoveredTool] = useState(null);
   const [activeFilter, setActiveFilter] = useState('ALL');
+  const [storyRevealed, setStoryRevealed] = useState(false);
+  const storyRevealRef = useRef(null);
+
+  useEffect(() => {
+    const storyNode = storyRevealRef.current;
+    if (!storyNode) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setStoryRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStoryRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+    observer.observe(storyNode);
+    return () => observer.disconnect();
+  }, []);
 
   // Filter tools by category
   const filteredTools = SOFTWARE_TOOLS.filter((t) => {
@@ -286,6 +309,28 @@ export default function HowVaibhavStory() {
         }
         .origin-beat-row:last-child {
           border-bottom: 0;
+        }
+        .origin-reveal {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0);
+          filter: blur(2px);
+          transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 700ms ease;
+          will-change: opacity, transform, filter;
+        }
+        .origin-reveal.is-visible {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+          filter: blur(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .origin-reveal,
+          .origin-reveal.is-visible {
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+            transition: none !important;
+            will-change: auto !important;
+          }
         }
         @media (max-width: 1040px) {
           .story-layout-grid {
@@ -401,54 +446,12 @@ export default function HowVaibhavStory() {
 
             </div>
 
-            {/* Bottom Titanium Engraved Plaque */}
-            <div
-              style={{
-                background: 'transparent',
-                border: 'none',
-                borderTop: '1px solid rgba(0, 210, 255, 0.4)',
-                borderRadius: 0,
-                padding: '14px 8px 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '3px',
-                textAlign: 'left',
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "'Fraunces', 'Noto Serif Devanagari', Georgia, serif",
-                  fontSize: '18px',
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  color: '#F6F1E8',
-                  textTransform: 'uppercase',
-                }}
-              >
-                VAIBHAV TIWARI
-              </div>
-              <div
-                style={{
-                  fontFamily: "'Instrument Serif', 'Italiana', Georgia, serif",
-                  fontStyle: 'italic',
-                  fontSize: '19px',
-                  color: '#79DDF0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                }}
-              >
-                <span>the mind behind the pixels</span>
-                <span style={{ fontStyle: 'normal', fontSize: '11px', color: '#CCFF00' }}>✦</span>
-              </div>
-            </div>
           </div>
 
           {/* ── EDITORIAL CREATIVE STORY / MANIFESTO ── */}
           <div
             className="story-editorial-card"
+            ref={storyRevealRef}
             style={{
               background: 'transparent',
               border: 'none',
@@ -488,7 +491,10 @@ export default function HowVaibhavStory() {
               }}
             >
               {/* Badge */}
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: '22px', paddingBottom: '18px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)' }}>
+              <div
+                className={`origin-reveal${storyRevealed ? ' is-visible' : ''}`}
+                style={{ display: 'flex', alignItems: 'center', marginBottom: '22px', paddingBottom: '18px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)', transitionDelay: '80ms' }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <span style={{ width: '10px', height: '10px', transform: 'rotate(45deg)', borderRadius: '2px', background: '#00D2FF', boxShadow: '0 0 0 5px rgba(0, 210, 255, 0.08), 0 0 20px rgba(0, 210, 255, 0.75)', flexShrink: 0 }} />
                   <span
@@ -531,12 +537,13 @@ export default function HowVaibhavStory() {
                 ].map((beat, bIdx) => (
                   <div
                     key={bIdx}
-                    className="origin-beat-row"
+                    className={`origin-beat-row origin-reveal${storyRevealed ? ' is-visible' : ''}`}
                     style={{
                       display: 'grid',
                       gridTemplateColumns: '42px minmax(0, 1fr)',
                       alignItems: 'start',
                       gap: '16px',
+                      transitionDelay: storyRevealed ? `${180 + bIdx * 130}ms` : '0ms',
                     }}
                   >
                     <span
@@ -592,11 +599,12 @@ export default function HowVaibhavStory() {
 
               {/* The Sovereign Revelation Quote */}
               <div
-                className="origin-final-statement"
+                className={`origin-final-statement origin-reveal${storyRevealed ? ' is-visible' : ''}`}
                 style={{
                   padding: '18px 0 4px 22px',
                   background: 'linear-gradient(90deg, rgba(204, 255, 0, 0.06), transparent 82%)',
                   borderLeft: '2px solid #CCFF00',
+                  transitionDelay: storyRevealed ? '620ms' : '0ms',
                 }}
               >
                 <p

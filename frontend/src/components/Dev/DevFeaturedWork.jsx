@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import useResponsive from './useResponsive';
 import './dev.css';
@@ -294,10 +294,6 @@ function ProjectCard({ p, i, isMobile, isTablet }) {
 /* ─── Section ─────────────────────────────────────── */
 export default function DevFeaturedWork() {
   const { isMobile, isTablet } = useResponsive();
-
-  useEffect(() => {
-    // Only necessary internal effects
-  }, []);
 
   return (
     <section
