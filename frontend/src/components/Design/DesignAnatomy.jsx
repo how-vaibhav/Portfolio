@@ -1613,26 +1613,6 @@ export default function DesignAnatomy() {
               />
             </div>
 
-            {/* Modal Footer Info */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '12px 22px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                background: 'rgba(0, 0, 0, 0.35)',
-                fontSize: '11px',
-                fontFamily: "'Space Grotesk', monospace",
-                color: 'rgba(255, 255, 255, 0.65)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: lightboxNode.color }}>●</span>
-                <span>ORIGINAL ASPECT RATIO · 16:9 NATIVE WIDESCREEN · 0% CROPPING</span>
-              </div>
-              <div style={{ opacity: 0.75, fontSize: '10px' }}>PRESS ESC OR CLICK OUTSIDE TO CLOSE</div>
-            </div>
           </div>
         </div>
       )}

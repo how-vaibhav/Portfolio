@@ -443,39 +443,6 @@ export default function HowVaibhavStory() {
                 }}
               />
 
-              {/* Bottom Lens Metadata Bar inside Viewfinder */}
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '10px',
-                  left: '0',
-                  right: '0',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  gap: '10px',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                }}
-              >
-                <span
-                  style={{
-                    background: 'rgba(0, 0, 0, 0.72)',
-                    backdropFilter: 'blur(6px)',
-                    WebkitBackdropFilter: 'blur(6px)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    padding: '2px 8px',
-                    borderRadius: '4px',
-                    fontFamily: "'Space Grotesk', monospace",
-                    fontSize: '8px',
-                    fontWeight: 800,
-                    color: 'rgba(255, 255, 255, 0.85)',
-                    letterSpacing: '0.1em',
-                  }}
-                >
-                  F/1.4 • 1/250s • ISO 400
-                </span>
-              </div>
             </div>
 
             {/* Bottom Titanium Engraved Plaque */}
