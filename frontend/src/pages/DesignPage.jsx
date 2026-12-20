@@ -3,7 +3,6 @@ import { useModeTransition } from '../context/ModeTransitionContext';
 import DesignAnatomy from '../components/Design/DesignAnatomy';
 import HowVaibhavStory from '../components/Design/HowVaibhavStory';
 import ArtCirclesOrbit from '../components/Design/ArtCirclesOrbit';
-import MixedMediaAssembly from '../components/Design/MixedMediaAssembly';
 
 import { soundFX } from '../components/Design/soundFX';
 import '../components/Design/design.css';
@@ -66,7 +65,7 @@ export default function DesignPage() {
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Explore the graphic design, brand architecture, and tactile editorial systems of Vaibhav (howvaibhav) — featuring the 35-plate Kala Mandal exhibit and design anatomy.'
+        'Explore the graphic design and brand architecture portfolio of Vaibhav (howvaibhav), featuring the 35-plate Kala Mandal exhibit and design anatomy.'
       );
     }
 
@@ -125,9 +124,6 @@ export default function DesignPage() {
 
         {/* ART CIRCLES — Dual Orbit Rotational Showcase (35 Exhibits: Explanation & Design) */}
         <ArtCirclesOrbit />
-
-        {/* ─── KINETIC MIXED-MEDIA ART ASSEMBLY (20 TACTILE PIECES CONVERGE ON SCROLL) ─── */}
-        <MixedMediaAssembly />
 
         {/* Bottom Spacing */}
         <div style={{ height: "40px" }} />
