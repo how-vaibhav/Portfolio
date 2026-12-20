@@ -262,8 +262,8 @@ export default function HowVaibhavStory() {
             border-radius: 14px !important;
           }
           .origin-beat-row {
-            gap: 6px !important;
-            padding: 3px 0 !important;
+            gap: 10px !important;
+            padding: 12px !important;
           }
         }
         @media (max-width: 640px) {
@@ -532,29 +532,29 @@ export default function HowVaibhavStory() {
             <div
               className="story-origin-dossier"
               style={{
-                background: 'linear-gradient(145deg, rgba(0, 210, 255, 0.08) 0%, rgba(14, 20, 32, 0.96) 100%)',
-                border: '1.5px solid rgba(0, 210, 255, 0.35)',
-                borderLeft: '4px solid #00D2FF',
-                borderRadius: '16px',
-                padding: '24px 26px',
+                background: 'radial-gradient(ellipse at 0% 0%, rgba(0, 210, 255, 0.1) 0%, transparent 42%), linear-gradient(145deg, rgba(12, 19, 30, 0.98) 0%, rgba(7, 10, 17, 0.98) 100%)',
+                border: '1px solid rgba(0, 210, 255, 0.25)',
+                borderRadius: '20px',
+                padding: 'clamp(20px, 3vw, 30px)',
                 margin: 0,
                 position: 'relative',
-                boxShadow: '0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+                boxShadow: '0 20px 55px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07)',
                 zIndex: 2,
               }}
             >
               {/* Badge */}
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00D2FF', boxShadow: '0 0 10px #00D2FF' }} />
+              <div style={{ display: 'flex', alignItems: 'center', marginBottom: '22px', paddingBottom: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
+                  <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#00D2FF', boxShadow: '0 0 0 5px rgba(0, 210, 255, 0.1), 0 0 18px rgba(0, 210, 255, 0.8)' }} />
                   <span
                     style={{
                       fontFamily: "'Unbounded', 'Space Grotesk', sans-serif",
-                      fontSize: '10px',
-                      fontWeight: 900,
-                      color: '#00D2FF',
-                      letterSpacing: '0.16em',
+                      fontSize: 'clamp(10px, 1.1vw, 12px)',
+                      fontWeight: 800,
+                      color: '#E8F8FF',
+                      letterSpacing: '0.12em',
                       textTransform: 'uppercase',
+                      lineHeight: 1.6,
                     }}
                   >
                     THE ORIGIN STORY // आत्मसंशय का अंत
@@ -563,7 +563,7 @@ export default function HowVaibhavStory() {
               </div>
 
               {/* The 3-Beat Doubt to Defiance Progression — Elevated with Darker Grotesque & Cinzel Decorative */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
                 {[
                   {
                     num: '01',
@@ -588,50 +588,63 @@ export default function HowVaibhavStory() {
                     key={bIdx}
                     className="origin-beat-row"
                     style={{
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      gap: '8px',
-                      flexWrap: 'wrap',
-                      padding: '4px 0',
+                      display: 'grid',
+                      gridTemplateColumns: '34px minmax(0, 1fr)',
+                      alignItems: 'start',
+                      gap: '14px',
+                      padding: '14px 16px',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      borderRadius: '14px',
+                      background: 'linear-gradient(110deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015))',
+                      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.035)',
                     }}
                   >
                     <span
                       style={{
                         fontFamily: "'Unbounded', sans-serif",
-                        fontSize: '9px',
+                        width: '34px',
+                        height: '34px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRadius: '11px',
+                        border: `1px solid ${beat.color}55`,
+                        background: `${beat.color}12`,
+                        fontSize: '10px',
                         fontWeight: 900,
                         color: beat.color,
-                        letterSpacing: '0.05em',
                         flexShrink: 0,
                       }}
                     >
                       {beat.num}
                     </span>
-                    <span
-                      style={{
-                        fontFamily: "'Darker Grotesque', 'Bricolage Grotesque', sans-serif",
-                        fontSize: 'clamp(15px, 3.6vw, 17px)',
-                        fontWeight: 700,
-                        color: '#94A3B8',
-                        letterSpacing: '0.01em',
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {beat.context}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: "'Cinzel Decorative', 'Bodoni Moda', serif",
-                        fontWeight: 700,
-                        fontSize: 'clamp(15px, 3.6vw, 17px)',
-                        color: beat.color,
-                        whiteSpace: 'nowrap',
-                        letterSpacing: '0.03em',
-                        textShadow: `0 0 12px ${beat.color}60`,
-                      }}
-                    >
-                      {beat.quote}
-                    </span>
+                    <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '5px' }}>
+                      <span
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                          fontSize: 'clamp(13px, 1vw, 15px)',
+                          fontWeight: 500,
+                          color: '#B8C4D3',
+                          letterSpacing: '0.005em',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        {beat.context}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "'Instrument Serif', 'Iowan Old Style', Georgia, serif",
+                          fontWeight: 400,
+                          fontSize: 'clamp(21px, 2vw, 26px)',
+                          color: beat.color,
+                          lineHeight: 1,
+                          letterSpacing: '0.005em',
+                          textShadow: `0 0 18px ${beat.color}35`,
+                        }}
+                      >
+                        {beat.quote}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -639,22 +652,24 @@ export default function HowVaibhavStory() {
               {/* The Sovereign Revelation Quote */}
               <div
                 style={{
-                  padding: '14px 18px',
-                  background: 'rgba(255, 255, 255, 0.04)',
+                  padding: '20px 22px',
+                  background: 'linear-gradient(120deg, rgba(204, 255, 0, 0.075), rgba(255, 255, 255, 0.025) 65%)',
+                  border: '1px solid rgba(204, 255, 0, 0.2)',
                   borderLeft: '3px solid #CCFF00',
-                  borderRadius: '6px 12px 12px 6px',
+                  borderRadius: '5px 14px 14px 5px',
                   marginBottom: 0,
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.04)',
                 }}
               >
                 <p
                   style={{
-                    fontFamily: "'Darker Grotesque', 'Bricolage Grotesque', sans-serif",
-                    fontSize: 'clamp(15px, 3.6vw, 18px)',
-                    fontWeight: 700,
-                    color: '#F8FAFC',
-                    lineHeight: 1.5,
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    fontSize: 'clamp(14px, 1.15vw, 16px)',
+                    fontWeight: 500,
+                    color: '#D5DCE6',
+                    lineHeight: 1.8,
                     margin: 0,
-                    letterSpacing: '0.015em',
+                    letterSpacing: '0.005em',
                   }}
                 >
                   The name{' '}
@@ -663,9 +678,9 @@ export default function HowVaibhavStory() {
                       color: '#CCFF00',
                       fontWeight: 900,
                       fontFamily: "'Unbounded', 'Syne', sans-serif",
-                      fontSize: '0.9em',
-                      letterSpacing: '0.04em',
-                      textShadow: '0 0 12px rgba(204, 255, 0, 0.4)',
+                      fontSize: '0.88em',
+                      letterSpacing: '0.035em',
+                      textShadow: '0 0 16px rgba(204, 255, 0, 0.35)',
                     }}
                   >
                     HowVaibhav
