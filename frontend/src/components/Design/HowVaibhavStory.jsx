@@ -238,10 +238,54 @@ export default function HowVaibhavStory() {
         }
         .story-layout-grid {
           display: grid;
-          grid-template-columns: 360px 1fr;
-          gap: 40px;
+          grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.65fr);
+          gap: clamp(42px, 6vw, 84px);
           align-items: center;
           margin-bottom: 56px;
+        }
+        .story-polaroid-wrap {
+          isolation: isolate;
+        }
+        .story-polaroid-wrap::before {
+          content: '';
+          position: absolute;
+          inset: -14px 14px 28px -14px;
+          border: 1px solid rgba(0, 210, 255, 0.32);
+          border-radius: 48% 48% 8px 8px;
+          transform: rotate(5deg);
+          z-index: -1;
+          pointer-events: none;
+        }
+        .story-editorial-card,
+        .story-origin-dossier {
+          background: transparent !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+          overflow: visible !important;
+        }
+        .origin-beat-list {
+          position: relative;
+          margin-bottom: 26px;
+        }
+        .origin-beat-list::before {
+          content: '';
+          position: absolute;
+          left: 20px;
+          top: 24px;
+          bottom: 24px;
+          width: 1px;
+          background: linear-gradient(180deg, #F43F5E 0%, #38BDF8 52%, #CCFF00 100%);
+          opacity: 0.38;
+        }
+        .origin-beat-row {
+          position: relative;
+          padding: 17px 0 !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .origin-beat-row:last-child {
+          border-bottom: 0;
         }
         @media (max-width: 1040px) {
           .story-layout-grid {
@@ -254,16 +298,14 @@ export default function HowVaibhavStory() {
             max-width: min(100%, 360px) !important;
           }
           .story-editorial-card {
-            padding: clamp(20px, 4.5vw, 32px) clamp(16px, 4vw, 28px) !important;
-            border-radius: 18px !important;
+            padding: 0 !important;
           }
           .story-origin-dossier {
-            padding: clamp(16px, 3.5vw, 22px) clamp(14px, 3.5vw, 20px) !important;
-            border-radius: 14px !important;
+            padding: 0 !important;
           }
           .origin-beat-row {
-            gap: 10px !important;
-            padding: 12px !important;
+            gap: 14px !important;
+            padding: 16px 0 !important;
           }
         }
         @media (max-width: 640px) {
@@ -292,136 +334,50 @@ export default function HowVaibhavStory() {
             onMouseLeave={() => setPolaroidHovered(false)}
             style={{
               position: 'relative',
-              background: 'linear-gradient(165deg, rgba(16, 22, 34, 0.98) 0%, rgba(6, 9, 15, 0.99) 100%)',
-              border: '1.5px solid rgba(255, 255, 255, 0.14)',
-              borderRadius: '20px',
-              padding: '16px 16px 18px 16px',
+              width: '100%',
+              maxWidth: '360px',
+              margin: '0 auto',
+              background: 'transparent',
+              border: 'none',
+              borderRadius: 0,
+              padding: 0,
               boxShadow: polaroidHovered
-                ? '0 32px 80px rgba(0, 0, 0, 0.92), 0 0 45px rgba(0, 210, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
-                : '0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-              transform: polaroidHovered ? 'rotate(0deg) translateY(-6px) scale(1.02)' : 'rotate(-1.5deg)',
-              transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease',
+                ? '0 28px 60px rgba(0, 0, 0, 0.58), 0 0 42px rgba(0, 210, 255, 0.16)'
+                : '0 24px 48px rgba(0, 0, 0, 0.42)',
+              transform: polaroidHovered ? 'rotate(0deg) translateY(-6px) scale(1.015)' : 'rotate(-2deg)',
+              transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease',
               display: 'flex',
               flexDirection: 'column',
-              gap: '12px',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
+              gap: '18px',
             }}
           >
-            {/* Viewfinder Viewport with Corner Reticles and Focus Target */}
+            {/* Arched portrait frame */}
             <div
+              className="story-portrait-frame"
               style={{
                 position: 'relative',
                 width: '100%',
                 aspectRatio: '4 / 5',
-                borderRadius: '12px',
+                borderRadius: '48% 48% 8px 8px',
                 overflow: 'hidden',
                 background: '#04060A',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                boxShadow: 'inset 0 0 40px rgba(0, 0, 0, 0.8)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                boxShadow: '0 0 0 7px rgba(255, 255, 255, 0.025), inset 0 0 40px rgba(0, 0, 0, 0.35)',
               }}
             >
-              {/* Backlit Ambient Silhouette Halo */}
+              {/* Soft print-like color wash */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
                   background: polaroidHovered
-                    ? 'radial-gradient(ellipse at 50% 35%, rgba(0, 210, 255, 0.22) 0%, rgba(204, 255, 0, 0.12) 40%, transparent 75%)'
-                    : 'radial-gradient(ellipse at 50% 35%, rgba(0, 210, 255, 0.1) 0%, transparent 65%)',
+                    ? 'linear-gradient(180deg, rgba(0, 210, 255, 0.08), transparent 42%, rgba(5, 8, 14, 0.12))'
+                    : 'linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 38%, rgba(5, 8, 14, 0.1))',
                   transition: 'background 0.5s ease',
                   pointerEvents: 'none',
                   zIndex: 1,
                 }}
               />
-
-              {/* Viewfinder Reticles — Top Left */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '12px',
-                  left: '12px',
-                  width: '14px',
-                  height: '14px',
-                  borderTop: '2px solid #00D2FF',
-                  borderLeft: '2px solid #00D2FF',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                }}
-              />
-              {/* Viewfinder Reticles — Top Right */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '12px',
-                  right: '12px',
-                  width: '14px',
-                  height: '14px',
-                  borderTop: '2px solid #00D2FF',
-                  borderRight: '2px solid #00D2FF',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                }}
-              />
-              {/* Viewfinder Reticles — Bottom Left */}
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  left: '12px',
-                  width: '14px',
-                  height: '14px',
-                  borderBottom: '2px solid #00D2FF',
-                  borderLeft: '2px solid #00D2FF',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                }}
-              />
-              {/* Viewfinder Reticles — Bottom Right */}
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  right: '12px',
-                  width: '14px',
-                  height: '14px',
-                  borderBottom: '2px solid #00D2FF',
-                  borderRight: '2px solid #00D2FF',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                }}
-              />
-
-              {/* Viewfinder Center Crosshair */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  width: '28px',
-                  height: '28px',
-                  border: '1px dashed rgba(255, 255, 255, 0.25)',
-                  borderRadius: '50%',
-                  zIndex: 3,
-                  pointerEvents: 'none',
-                  opacity: polaroidHovered ? 0.85 : 0.35,
-                  transition: 'opacity 0.3s ease',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: '4px',
-                    height: '4px',
-                    background: '#00D2FF',
-                    borderRadius: '50%',
-                  }}
-                />
-              </div>
 
               {/* Profile Image Itself */}
               <img
@@ -448,23 +404,25 @@ export default function HowVaibhavStory() {
             {/* Bottom Titanium Engraved Plaque */}
             <div
               style={{
-                background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '10px',
-                padding: '10px 14px',
+                background: 'transparent',
+                border: 'none',
+                borderTop: '1px solid rgba(0, 210, 255, 0.4)',
+                borderRadius: 0,
+                padding: '14px 8px 0',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '4px',
-                textAlign: 'center',
+                alignItems: 'flex-start',
+                gap: '3px',
+                textAlign: 'left',
               }}
             >
               <div
                 style={{
-                  fontFamily: "'Unbounded', 'Syne', sans-serif",
-                  fontSize: '13px',
-                  fontWeight: 900,
+                  fontFamily: "'Fraunces', 'Noto Serif Devanagari', Georgia, serif",
+                  fontSize: '18px',
+                  fontWeight: 700,
                   letterSpacing: '0.12em',
-                  color: '#FFFFFF',
+                  color: '#F6F1E8',
                   textTransform: 'uppercase',
                 }}
               >
@@ -474,8 +432,8 @@ export default function HowVaibhavStory() {
                 style={{
                   fontFamily: "'Instrument Serif', 'Italiana', Georgia, serif",
                   fontStyle: 'italic',
-                  fontSize: '16px',
-                  color: '#00D2FF',
+                  fontSize: '19px',
+                  color: '#79DDF0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -492,13 +450,13 @@ export default function HowVaibhavStory() {
           <div
             className="story-editorial-card"
             style={{
-              background: 'radial-gradient(ellipse at 50% 20%, rgba(18, 24, 38, 0.94) 0%, rgba(10, 13, 20, 0.98) 100%)',
-              border: '1.5px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '24px',
-              padding: '38px 40px 36px',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+              background: 'transparent',
+              border: 'none',
+              borderRadius: 0,
+              padding: 0,
+              boxShadow: 'none',
               position: 'relative',
-              overflow: 'hidden',
+              overflow: 'visible',
             }}
           >
             {/* Top Atmospheric Corner Glow */}
@@ -519,29 +477,29 @@ export default function HowVaibhavStory() {
             <div
               className="story-origin-dossier"
               style={{
-                background: 'radial-gradient(ellipse at 0% 0%, rgba(0, 210, 255, 0.1) 0%, transparent 42%), linear-gradient(145deg, rgba(12, 19, 30, 0.98) 0%, rgba(7, 10, 17, 0.98) 100%)',
-                border: '1px solid rgba(0, 210, 255, 0.25)',
-                borderRadius: '20px',
-                padding: 'clamp(20px, 3vw, 30px)',
+                background: 'transparent',
+                border: 'none',
+                borderRadius: 0,
+                padding: 0,
                 margin: 0,
                 position: 'relative',
-                boxShadow: '0 20px 55px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07)',
+                boxShadow: 'none',
                 zIndex: 2,
               }}
             >
               {/* Badge */}
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: '22px', paddingBottom: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
-                  <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#00D2FF', boxShadow: '0 0 0 5px rgba(0, 210, 255, 0.1), 0 0 18px rgba(0, 210, 255, 0.8)' }} />
+              <div style={{ display: 'flex', alignItems: 'center', marginBottom: '22px', paddingBottom: '18px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <span style={{ width: '10px', height: '10px', transform: 'rotate(45deg)', borderRadius: '2px', background: '#00D2FF', boxShadow: '0 0 0 5px rgba(0, 210, 255, 0.08), 0 0 20px rgba(0, 210, 255, 0.75)', flexShrink: 0 }} />
                   <span
                     style={{
-                      fontFamily: "'Fraunces', 'Noto Serif Devanagari', Georgia, serif",
-                      fontSize: 'clamp(14px, 1.35vw, 17px)',
-                      fontWeight: 650,
-                      color: '#E8F8FF',
-                      letterSpacing: '0.045em',
+                      fontFamily: "'Bodoni Moda', 'Noto Serif Devanagari', Georgia, serif",
+                      fontSize: 'clamp(19px, 2vw, 27px)',
+                      fontWeight: 800,
+                      color: '#F4F0E7',
+                      letterSpacing: '0.025em',
                       textTransform: 'uppercase',
-                      lineHeight: 1.7,
+                      lineHeight: 1.35,
                     }}
                   >
                     THE ORIGIN STORY // आत्मसंशय का अंत
@@ -550,7 +508,7 @@ export default function HowVaibhavStory() {
               </div>
 
               {/* The 3-Beat Doubt to Defiance Progression — Elevated with Darker Grotesque & Cinzel Decorative */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+              <div className="origin-beat-list" style={{ display: 'flex', flexDirection: 'column' }}>
                 {[
                   {
                     num: '01',
@@ -576,29 +534,25 @@ export default function HowVaibhavStory() {
                     className="origin-beat-row"
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: '34px minmax(0, 1fr)',
+                      gridTemplateColumns: '42px minmax(0, 1fr)',
                       alignItems: 'start',
-                      gap: '14px',
-                      padding: '14px 16px',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      borderRadius: '14px',
-                      background: 'linear-gradient(110deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015))',
-                      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.035)',
+                      gap: '16px',
                     }}
                   >
                     <span
+                      className="origin-beat-number"
                       style={{
-                        fontFamily: "'Unbounded', sans-serif",
-                        width: '34px',
-                        height: '34px',
+                        fontFamily: "'Fraunces', Georgia, serif",
+                        width: '42px',
+                        height: '42px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderRadius: '11px',
-                        border: `1px solid ${beat.color}55`,
-                        background: `${beat.color}12`,
-                        fontSize: '10px',
-                        fontWeight: 900,
+                        borderRadius: '50%',
+                        border: `1px solid ${beat.color}60`,
+                        background: '#080B10',
+                        fontSize: '17px',
+                        fontWeight: 700,
                         color: beat.color,
                         flexShrink: 0,
                       }}
@@ -638,14 +592,11 @@ export default function HowVaibhavStory() {
 
               {/* The Sovereign Revelation Quote */}
               <div
+                className="origin-final-statement"
                 style={{
-                  padding: '20px 22px',
-                  background: 'linear-gradient(120deg, rgba(204, 255, 0, 0.075), rgba(255, 255, 255, 0.025) 65%)',
-                  border: '1px solid rgba(204, 255, 0, 0.2)',
-                  borderLeft: '3px solid #CCFF00',
-                  borderRadius: '5px 14px 14px 5px',
-                  marginBottom: 0,
-                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+                  padding: '18px 0 4px 22px',
+                  background: 'linear-gradient(90deg, rgba(204, 255, 0, 0.06), transparent 82%)',
+                  borderLeft: '2px solid #CCFF00',
                 }}
               >
                 <p
