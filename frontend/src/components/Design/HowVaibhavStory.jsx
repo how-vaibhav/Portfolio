@@ -485,19 +485,6 @@ export default function HowVaibhavStory() {
                 <span>the mind behind the pixels</span>
                 <span style={{ fontStyle: 'normal', fontSize: '11px', color: '#CCFF00' }}>✦</span>
               </div>
-              <div
-                style={{
-                  fontFamily: "'Space Grotesk', monospace",
-                  fontSize: '8px',
-                  fontWeight: 700,
-                  color: 'rgba(255, 255, 255, 0.35)',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  marginTop: '2px',
-                }}
-              >
-                CREATIVE ARCHITECT • BHARAT
-              </div>
             </div>
           </div>
 
@@ -548,13 +535,13 @@ export default function HowVaibhavStory() {
                   <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#00D2FF', boxShadow: '0 0 0 5px rgba(0, 210, 255, 0.1), 0 0 18px rgba(0, 210, 255, 0.8)' }} />
                   <span
                     style={{
-                      fontFamily: "'Unbounded', 'Space Grotesk', sans-serif",
-                      fontSize: 'clamp(10px, 1.1vw, 12px)',
-                      fontWeight: 800,
+                      fontFamily: "'Fraunces', 'Noto Serif Devanagari', Georgia, serif",
+                      fontSize: 'clamp(14px, 1.35vw, 17px)',
+                      fontWeight: 650,
                       color: '#E8F8FF',
-                      letterSpacing: '0.12em',
+                      letterSpacing: '0.045em',
                       textTransform: 'uppercase',
-                      lineHeight: 1.6,
+                      lineHeight: 1.7,
                     }}
                   >
                     THE ORIGIN STORY // आत्मसंशय का अंत
@@ -621,25 +608,25 @@ export default function HowVaibhavStory() {
                     <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '5px' }}>
                       <span
                         style={{
-                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-                          fontSize: 'clamp(13px, 1vw, 15px)',
+                          fontFamily: "'Fraunces', Georgia, serif",
+                          fontSize: 'clamp(15px, 1.15vw, 17px)',
                           fontWeight: 500,
-                          color: '#B8C4D3',
+                          color: '#C6CFDD',
                           letterSpacing: '0.005em',
-                          lineHeight: 1.55,
+                          lineHeight: 1.5,
                         }}
                       >
                         {beat.context}
                       </span>
                       <span
                         style={{
-                          fontFamily: "'Instrument Serif', 'Iowan Old Style', Georgia, serif",
-                          fontWeight: 400,
-                          fontSize: 'clamp(21px, 2vw, 26px)',
+                          fontFamily: "'Caveat', 'Instrument Serif', cursive",
+                          fontWeight: 700,
+                          fontSize: 'clamp(30px, 2.8vw, 38px)',
                           color: beat.color,
-                          lineHeight: 1,
+                          lineHeight: 0.95,
                           letterSpacing: '0.005em',
-                          textShadow: `0 0 18px ${beat.color}35`,
+                          textShadow: `0 0 20px ${beat.color}35`,
                         }}
                       >
                         {beat.quote}
@@ -663,23 +650,23 @@ export default function HowVaibhavStory() {
               >
                 <p
                   style={{
-                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-                    fontSize: 'clamp(14px, 1.15vw, 16px)',
+                    fontFamily: "'Fraunces', Georgia, serif",
+                    fontSize: 'clamp(16px, 1.25vw, 18px)',
                     fontWeight: 500,
-                    color: '#D5DCE6',
-                    lineHeight: 1.8,
+                    color: '#E0E5EC',
+                    lineHeight: 1.75,
                     margin: 0,
-                    letterSpacing: '0.005em',
+                    letterSpacing: '0.002em',
                   }}
                 >
                   The name{' '}
                   <strong
                     style={{
                       color: '#CCFF00',
-                      fontWeight: 900,
-                      fontFamily: "'Unbounded', 'Syne', sans-serif",
-                      fontSize: '0.88em',
-                      letterSpacing: '0.035em',
+                      fontWeight: 700,
+                      fontFamily: "'Lobster Two', 'Fraunces', cursive",
+                      fontSize: '1.16em',
+                      letterSpacing: '0.005em',
                       textShadow: '0 0 16px rgba(204, 255, 0, 0.35)',
                     }}
                   >
