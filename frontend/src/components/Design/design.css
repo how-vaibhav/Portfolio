@@ -23,7 +23,6 @@
 /* ── Base Container & Luxury Black Grid ───────────────────────────────── */
 .design-page-root {
   min-height: 100vh;
-  min-width: 1280px;
   width: 100%;
   background-color: #07080B;
   color: #FFFFFF;

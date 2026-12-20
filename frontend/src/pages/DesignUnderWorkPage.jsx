@@ -29,7 +29,7 @@ import {
 export default function DesignUnderWorkPage() {
   const { transitionTo } = useModeTransition();
   const navigate = useNavigate();
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
   const [hoveredPlateId, setHoveredPlateId] = useState(null);
   const [lightboxPlate, setLightboxPlate] = useState(null);
   const [devBtnHovered, setDevBtnHovered] = useState(false);

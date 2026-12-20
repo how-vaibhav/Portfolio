@@ -705,6 +705,10 @@ export default function DesignAnatomy() {
             0%, 100% { opacity: 0.78; }
             50%      { opacity: 1; }
           }
+          @keyframes anatomyMobileTextIn {
+            from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+          }
 
           .artistic-ambient-doodle {
             animation: doodleFloatSlow 6s ease-in-out infinite, doodlePulseSoft 4s ease-in-out infinite;
@@ -719,6 +723,38 @@ export default function DesignAnatomy() {
             .hero-perimeter-framing {
               display: none !important;
             }
+            .anatomy-section-root {
+              min-height: 0 !important;
+              padding: 28px 0 44px !important;
+            }
+            .anatomy-desktop-stage {
+              display: none !important;
+            }
+            .anatomy-mobile-grid {
+              display: flex !important;
+            }
+            .anatomy-laser-svg {
+              display: none !important;
+            }
+          }
+          @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-title,
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-hint,
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-specimen {
+              animation: anatomyMobileTextIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+            }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-hint {
+              animation-delay: 100ms;
+            }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button {
+              animation: anatomyMobileTextIn 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+            }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(2) { animation-delay: 35ms; }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(3) { animation-delay: 70ms; }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(4) { animation-delay: 105ms; }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(5) { animation-delay: 140ms; }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(6) { animation-delay: 175ms; }
+            .anatomy-mobile-grid.is-visible .anatomy-mobile-wordmark button:nth-child(7) { animation-delay: 210ms; }
           }
         `}</style>
 
@@ -1091,7 +1127,7 @@ export default function DesignAnatomy() {
 
       {/* ─── MOBILE RESPONSIVE INTERACTIVE SPECIMEN DECK ─── */}
       <div
-        className="anatomy-mobile-grid"
+        className={`anatomy-mobile-grid${isVisible ? ' is-visible' : ''}`}
         style={{
           display: 'none',
           flexDirection: 'column',
@@ -1135,6 +1171,7 @@ export default function DesignAnatomy() {
           </div>
 
           <h2
+            className="anatomy-mobile-title"
             style={{
               fontFamily: "'Rozha One', 'Cinzel Decorative', serif",
               fontSize: 'clamp(22px, 6vw, 30px)',
@@ -1150,6 +1187,7 @@ export default function DesignAnatomy() {
           </h2>
 
           <div
+            className="anatomy-mobile-hint"
             style={{
               fontSize: '11px',
               color: 'rgba(255, 255, 255, 0.55)',
@@ -1164,6 +1202,7 @@ export default function DesignAnatomy() {
 
         {/* ── Interactive Wordmark Letter Ribbon ── */}
         <div
+          className="anatomy-mobile-wordmark"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -1259,6 +1298,8 @@ export default function DesignAnatomy() {
           const activeNode = ANATOMY_NODES[mobileIndex];
           return (
             <div
+              key={activeNode.id}
+              className="anatomy-mobile-specimen"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
