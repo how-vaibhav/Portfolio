@@ -24,12 +24,10 @@ const CATEGORIES = ['ALL', 'SURREALISM', 'EDITORIAL', 'POSTERS', 'PHOTOGRAPHY', 
 export default function ArtCirclesOrbit() {
   const runwayRef = useRef(null);
   const stageRef = useRef(null);
-  const isAutoSkippingRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [targetIndex, setTargetIndex] = useState(0);
   const [modalProject, setModalProject] = useState(null);
-  const [skipUnlocked, setSkipUnlocked] = useState(false);
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
 
@@ -47,10 +45,6 @@ export default function ArtCirclesOrbit() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  useEffect(() => {
-    if (Math.round(targetIndex) >= 3) setSkipUnlocked(true);
-  }, [targetIndex]);
 
   // Smooth 60fps Interpolated Index for Fluid Circular Gear Rotation
   useEffect(() => {
@@ -71,8 +65,7 @@ export default function ArtCirclesOrbit() {
   }, [targetIndex]);
 
   // Navigate explicitly to a given index & sync document scroll position
-  const goToIndex = useCallback((idx, scrollBehavior = 'instant', preserveAutoSkip = false) => {
-    if (!preserveAutoSkip) isAutoSkippingRef.current = false;
+  const goToIndex = useCallback((idx) => {
     const clamped = Math.max(0, Math.min(total - 1, idx));
     setTargetIndex(clamped);
     try { soundFX.playTick(); } catch {}
@@ -84,17 +77,10 @@ export default function ArtCirclesOrbit() {
       const scrollableDistance = runwayRef.current.offsetHeight - window.innerHeight;
       if (scrollableDistance > 0) {
         const targetScrollY = sectionTop + (clamped / (total - 1)) * scrollableDistance;
-        window.scrollTo({ top: targetScrollY, behavior: scrollBehavior });
+        window.scrollTo({ top: targetScrollY, behavior: 'instant' });
       }
     }
   }, [total]);
-
-  const skipToLastExhibit = useCallback(() => {
-    isAutoSkippingRef.current = true;
-    setActiveIndex(total - 1);
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-    goToIndex(total - 1, behavior, true);
-  }, [goToIndex, total]);
 
   // Intelligently cycle through projects in selected category according to each design
   const filterByCategory = useCallback((cat) => {
@@ -132,15 +118,9 @@ export default function ArtCirclesOrbit() {
       if (!runwayRef.current) return;
       const rect = runwayRef.current.getBoundingClientRect();
       const scrollableDistance = runwayRef.current.offsetHeight - window.innerHeight;
-      const scrolled = -rect.top;
-      if (isAutoSkippingRef.current) {
-        if (scrollableDistance <= 0 || scrolled >= scrollableDistance - 1) {
-          isAutoSkippingRef.current = false;
-        }
-        return;
-      }
       if (scrollableDistance <= 0) return;
 
+      const scrolled = -rect.top;
       if (scrolled < 0) {
         setTargetIndex(0);
         return;
@@ -174,7 +154,6 @@ export default function ArtCirclesOrbit() {
     let wheelCooldown = false;
 
     const handleWheel = (e) => {
-      isAutoSkippingRef.current = false;
       if (!runwayRef.current) return;
       const rect = runwayRef.current.getBoundingClientRect();
       const isPinned = rect.top <= 25 && rect.bottom >= window.innerHeight - 25;
@@ -215,7 +194,6 @@ export default function ArtCirclesOrbit() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
-      isAutoSkippingRef.current = false;
       if (modalProject) {
         if (e.key === 'Escape') setModalProject(null);
         return;
@@ -234,7 +212,6 @@ export default function ArtCirclesOrbit() {
   const touchStartY = useRef(0);
   const touchStartX = useRef(0);
   const handleTouchStart = (e) => {
-    isAutoSkippingRef.current = false;
     if (e.touches.length === 1) {
       touchStartY.current = e.touches[0].clientY;
       touchStartX.current = e.touches[0].clientX;
@@ -264,34 +241,6 @@ export default function ArtCirclesOrbit() {
   );
   const currentCatIndex = Math.max(0, categoryProjects.findIndex((p) => p.id === currentProject.id));
   const totalInCat = categoryProjects.length;
-  const skipToEndButton = skipUnlocked && Math.round(targetIndex) < total - 1 ? (
-    <button
-      type="button"
-      className="art-skip-to-end"
-      onClick={skipToLastExhibit}
-      aria-label="Skip the remaining exhibits and go to the last exhibit"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '8px',
-        minHeight: '44px',
-        padding: isMobile ? '9px 14px' : '10px 18px',
-        border: '1px solid rgba(204, 255, 0, 0.55)',
-        borderRadius: '999px',
-        background: 'rgba(204, 255, 0, 0.1)',
-        color: '#CCFF00',
-        fontFamily: "'Space Grotesk', monospace",
-        fontSize: isMobile ? '9px' : '10px',
-        fontWeight: 900,
-        letterSpacing: '0.08em',
-        cursor: 'pointer',
-        boxShadow: '0 0 18px rgba(204, 255, 0, 0.12)',
-      }}
-    >
-      SKIP TO LAST EXHIBIT <span aria-hidden="true">↘</span>
-    </button>
-  ) : null;
 
   const CATEGORY_COUNTS = {
     ALL: total,
@@ -351,16 +300,6 @@ export default function ArtCirclesOrbit() {
         .center-focal-card:hover {
           transform: translateY(-3px) scale(1.02);
           cursor: pointer;
-        }
-        @keyframes artSkipButtonIn {
-          from { opacity: 0; transform: translateY(8px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .art-skip-to-end {
-          animation: artSkipButtonIn 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .art-skip-to-end { animation: none; }
         }
         @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
           .art-circles-mobile-copy > *,
@@ -1188,7 +1127,6 @@ export default function ArtCirclesOrbit() {
                   NEXT ›
                 </button>
               </div>
-              {skipToEndButton}
             </div>
           ) : (
             /* ── DESKTOP TRIPTYCH (Original 3-Column Studio Layout) ── */
@@ -1412,19 +1350,6 @@ export default function ArtCirclesOrbit() {
                   <span style={{ color: '#FFFFFF', fontWeight: 700 }}>HIGH-RES UNCOMPRESSED</span> &bull; 1:1
                 </div>
               </div>
-            </div>
-          )}
-          {!isMobile && skipToEndButton && (
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                bottom: '14px',
-                transform: 'translateX(-50%)',
-                zIndex: 50,
-              }}
-            >
-              {skipToEndButton}
             </div>
           )}
         </div>
