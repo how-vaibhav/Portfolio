@@ -199,7 +199,7 @@ const LETTERS = [
   { char: 'w', nodeId: 'node-w', accent: '#FFDE00' },
   { char: 'V', nodeId: 'node-v', accent: '#9E7BFF' },
   { char: 'a', nodeId: 'node-a', accent: '#00E5C3' },
-  { char: 'i', nodeId: 'node-i', accent: '#00AAFF', hasTittle: true },
+  { char: 'i', nodeId: 'node-i', accent: '#00AAFF' },
   { char: 'b', nodeId: 'node-b', accent: '#C2E03A' },
   { char: 'h', nodeId: 'node-h', accent: '#FF2D78' },
   { char: 'a', nodeId: 'node-a', accent: '#00E5C3' },
@@ -988,24 +988,6 @@ export default function DesignAnatomy() {
                     zIndex: isNodeActive ? 30 : 20,
                   }}
                 >
-                  {/* Glowing Animated Tittle (Dot on the 'i') */}
-                  {item.hasTittle && (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: '12%',
-                        left: '46%',
-                        width: '10px',
-                        height: '10px',
-                        borderRadius: '50%',
-                        background: '#00AAFF',
-                        boxShadow: '0 0 12px #00AAFF, 0 0 24px #00AAFF',
-                        transform: 'translate(-50%, -50%)',
-                        animation: 'pulse 1.8s infinite ease-in-out',
-                      }}
-                    />
-                  )}
-
                   {/* Letter Glyph */}
                   <span
                     style={{
@@ -1372,24 +1354,6 @@ export default function DesignAnatomy() {
                   position: 'relative',
                 }}
               >
-                {/* Dot on 'i' pulsing */}
-                {item.hasTittle && (
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: '2px',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: '4px',
-                      height: '4px',
-                      borderRadius: '50%',
-                      background: item.accent,
-                      boxShadow: `0 0 6px ${item.accent}`,
-                      animation: 'pulse 1.8s infinite',
-                    }}
-                  />
-                )}
-
                 <span
                   style={{
                     fontFamily: HERO_FONT.family,

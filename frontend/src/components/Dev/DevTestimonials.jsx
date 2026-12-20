@@ -24,7 +24,7 @@ const TESTIMONIALS_DATA = [
     id: 2,
     rating: 4,
     quote: "Vaibhav is the guy you call when you need something that won't crash. He built our entire system from scratch and it hasn't dropped a single request.",
-    author: 'Ankit Tiwari',
+    author: 'A. Sharma',
     role: 'Doctor / Clinic Owner',
     bg: '#FF70A6',
     textColor: '#080808',
@@ -86,7 +86,7 @@ function PhysicsTestimonialCard({ item, index, progress, isHovered, onHover, onL
   const cardRotate = useTransform(progress, [0, 1], [actualStartRotate, item.endRotate]);
   const cardX = useTransform(progress, [0, 1], [actualStartX, 0]);
   const cardY = useTransform(progress, [0, 1], [actualStartY, 0]);
-  const cardScale = useTransform(progress, [0, 1], [isMobile ? 0.9 : (item.startScale || 0.5), 1]);
+  const cardScale = useTransform(progress, [0, 1], [isMobile ? 0.9 : (item.startScale || 0.5), isMobile ? 0.97 : 1]);
   const cardOpacity = useTransform(progress, [0, 0.6, 1], [isMobile ? 0.5 : 0, 0.9, 1]);
 
   return (
@@ -128,12 +128,12 @@ function PhysicsTestimonialCard({ item, index, progress, isHovered, onHover, onL
           background: item.bg,
           color: item.textColor,
           borderRadius: '16px',
-          padding: '28px 24px 22px 24px',
+          padding: isMobile ? '24px 20px 20px' : '28px 24px 22px 24px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           width: '100%',
-          minHeight: '270px',
+          minHeight: isMobile ? '250px' : '270px',
           border: '2.5px solid #000000',
           boxShadow: isHovered
             ? '12px 12px 0px #000000, 0 24px 50px rgba(0, 0, 0, 0.8)'
@@ -166,8 +166,8 @@ function PhysicsTestimonialCard({ item, index, progress, isHovered, onHover, onL
               display: 'flex',
               alignItems: 'center',
               gap: '4px',
-              marginBottom: '20px',
-              fontSize: '20px',
+              marginBottom: isMobile ? '16px' : '20px',
+              fontSize: isMobile ? '19px' : '20px',
               color: item.starColor,
               letterSpacing: '2px',
             }}
@@ -186,13 +186,13 @@ function PhysicsTestimonialCard({ item, index, progress, isHovered, onHover, onL
           {/* Testimonial Quote */}
           <div style={{
             borderLeft: `3.5px solid ${item.textColor}`,
-            paddingLeft: '18px',
-            margin: '0 0 32px 0',
+            paddingLeft: isMobile ? '15px' : '18px',
+            margin: isMobile ? '0 0 26px 0' : '0 0 32px 0',
           }}>
             <p
               style={{
                 fontFamily: "'Caveat', cursive",
-                fontSize: '26px',
+                fontSize: isMobile ? '24px' : '26px',
                 fontWeight: 600,
                 lineHeight: 1.4,
                 color: item.textColor,
@@ -391,7 +391,7 @@ export default function DevTestimonials() {
           style={{
             display: 'grid',
             gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
-            gap: '32px 24px',
+            gap: isMobile ? '24px' : '32px 24px',
             alignItems: 'stretch',
           }}
         >

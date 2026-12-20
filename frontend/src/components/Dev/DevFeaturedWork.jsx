@@ -343,23 +343,6 @@ export default function DevFeaturedWork() {
             </h2>
           </div>
 
-          <a
-            href="https://github.com/how-vaibhav?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontSize: '10px', fontWeight: 800, letterSpacing: '0.1em',
-              textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)',
-              textDecoration: 'none', paddingBottom: '2px',
-              borderBottom: '1px solid rgba(255,255,255,0.1)',
-              transition: 'color 0.2s, border-color 0.2s',
-            }}
-            onMouseEnter={e => { try { soundFX.playHover(); } catch {} e.currentTarget.style.color = '#CCFF00'; e.currentTarget.style.borderBottomColor = '#CCFF00'; }}
-            onClick={() => { try { soundFX.playAperture(); } catch {} }}
-            onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.3)'; e.currentTarget.style.borderBottomColor = 'rgba(255,255,255,0.1)'; }}
-          >
-            All Projects ↗
-          </a>
         </motion.div>
 
         {/* Cards */}

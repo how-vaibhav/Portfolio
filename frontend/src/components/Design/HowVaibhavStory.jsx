@@ -176,7 +176,9 @@ export default function HowVaibhavStory() {
   const [hoveredTool, setHoveredTool] = useState(null);
   const [activeFilter, setActiveFilter] = useState('ALL');
   const [storyRevealed, setStoryRevealed] = useState(false);
+  const [toolsRevealed, setToolsRevealed] = useState(false);
   const storyRevealRef = useRef(null);
+  const toolsDockRef = useRef(null);
 
   useEffect(() => {
     const storyNode = storyRevealRef.current;
@@ -196,6 +198,27 @@ export default function HowVaibhavStory() {
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
     observer.observe(storyNode);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const toolsDock = toolsDockRef.current;
+    if (!toolsDock) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setToolsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setToolsRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
+    );
+    observer.observe(toolsDock);
     return () => observer.disconnect();
   }, []);
 
@@ -258,6 +281,16 @@ export default function HowVaibhavStory() {
         @keyframes ledBlink {
           0%, 100% { opacity: 0.7; }
           50% { opacity: 1; filter: drop-shadow(0 0 7px #CCFF00); }
+        }
+        @keyframes toolCartridgeReveal {
+          from { opacity: 0; filter: blur(4px); translate: 0 12px; }
+          to { opacity: 1; filter: blur(0); translate: 0 0; }
+        }
+        .tool-cartridge.is-revealed {
+          animation: toolCartridgeReveal 540ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tool-cartridge.is-revealed { animation: none !important; }
         }
         .story-layout-grid {
           display: grid;
@@ -358,7 +391,7 @@ export default function HowVaibhavStory() {
             max-width: 100% !important;
           }
           .story-portrait-frame {
-            aspect-ratio: 8 / 9 !important;
+            aspect-ratio: 1 / 1 !important;
           }
           .tools-dock-row {
             padding: 12px 2px 20px !important;
@@ -777,6 +810,7 @@ export default function HowVaibhavStory() {
 
           {/* ── Floating Sculptural Instruments Dock (All 10 Tools Displayed in the Same Line) ── */}
           <div
+            ref={toolsDockRef}
             className="tools-dock-row"
             style={{
               position: 'relative',
@@ -796,13 +830,13 @@ export default function HowVaibhavStory() {
               WebkitOverflowScrolling: 'touch',
             }}
           >
-            {filteredTools.map((tool) => {
+            {filteredTools.map((tool, toolIndex) => {
               const isHov = hoveredTool === tool.id;
 
               return (
                 <div
                   key={tool.id}
-                  className="tool-cartridge"
+                  className={`tool-cartridge${toolsRevealed ? ' is-revealed' : ''}`}
                   onMouseEnter={() => {
                     setHoveredTool(tool.id);
                     try { soundFX.playHover(); } catch {}
@@ -838,6 +872,7 @@ export default function HowVaibhavStory() {
                     userSelect: 'none',
                     boxSizing: 'border-box',
                     flexShrink: 0,
+                    animationDelay: toolsRevealed ? `${toolIndex * 50}ms` : undefined,
                   }}
                 >
                   {/* Diffuse Color Glow Behind Icon */}

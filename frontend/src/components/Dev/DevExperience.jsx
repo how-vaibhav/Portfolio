@@ -42,21 +42,30 @@ const TIMELINE_DATA = [
     threshold: 0.75,
   },
   {
-    year: '2026+',
-    role: 'Independent Creator',
-    tag: 'Active Now',
-    desc: 'Working on my placement journey and actively building the personal brand HowVaibhav.',
-    skills: ['SaaS Architecture', 'Personal Branding'],
-    highlightColor: '#FF70A6', // Pink
+    year: '2026',
+    role: 'SEO & Hackathons',
+    tag: 'Learning & Building',
+    desc: 'Learned SEO fundamentals and put my skills to the test through hackathons.',
+    skills: ['SEO', 'Hackathons'],
+    highlightColor: '#70D6FF',
     threshold: 0.9,
     isActive: true,
+  },
+  {
+    year: '2027',
+    role: 'Independent Creator',
+    tag: 'Next Chapter',
+    desc: 'Working on my placement journey and actively building the personal brand HowVaibhav.',
+    skills: ['Personal Branding'],
+    highlightColor: '#FF70A6', // Pink
+    threshold: 1,
   },
 ];
 
 export default function DevExperience() {
   const sectionRef = useRef(null);
   const { isMobile, isTablet } = useResponsive();
-  const [activeIdx, setActiveIdx] = useState(4); // Default to last
+  const [activeIdx, setActiveIdx] = useState(4); // Default to the current year
 
   // Track scroll progression through the experience section
   const { scrollYProgress } = useScroll({
@@ -145,7 +154,7 @@ export default function DevExperience() {
           >
             <span>✦ CAREER & EVOLUTION</span>
             <span style={{ color: 'rgba(255, 255, 255, 0.4)' }}>|</span>
-            <span style={{ color: '#ffffff' }}>2022 — PRESENT</span>
+            <span style={{ color: '#ffffff' }}>2022 — 2027</span>
           </div>
 
           <h2
@@ -228,7 +237,7 @@ export default function DevExperience() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(3, 1fr)' : 'repeat(5, 1fr)',
+                gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(3, 1fr)' : `repeat(${TIMELINE_DATA.length}, minmax(0, 1fr))`,
                 gap: isMobile ? '24px' : isTablet ? '20px' : '16px',
                 position: 'relative',
                 zIndex: 2,

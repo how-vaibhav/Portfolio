@@ -303,6 +303,98 @@ export default function ArtCirclesOrbit() {
           transform: translateY(-3px) scale(1.02);
           cursor: pointer;
         }
+        .art-circles-last-exhibit-shortcut {
+          position: absolute;
+          left: 50%;
+          bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+          z-index: 65;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-height: 40px;
+          padding: 9px 16px;
+          border: 1px solid rgba(204, 255, 0, 0.48);
+          border-radius: 999px;
+          background: rgba(15, 20, 12, 0.82);
+          color: #CCFF00;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          font-family: 'Space Grotesk', monospace;
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 0.06em;
+          white-space: nowrap;
+          cursor: pointer;
+          transform: translateX(-50%);
+          transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+        .art-circles-last-exhibit-shortcut:hover {
+          background: #CCFF00;
+          color: #07080B;
+          box-shadow: 0 10px 28px rgba(204, 255, 0, 0.28);
+          transform: translateX(-50%) translateY(-2px);
+        }
+        .art-circles-last-exhibit-shortcut span {
+          color: inherit;
+        }
+        @media (min-width: 768px) {
+          .art-circles-curatorial-panel {
+            box-sizing: border-box;
+            isolation: isolate;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            background:
+              radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.055), transparent 68%),
+              linear-gradient(155deg, rgba(22, 27, 38, 0.72), rgba(7, 10, 16, 0.62));
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+          }
+          .art-circles-curatorial-panel::before {
+            position: absolute;
+            top: 0;
+            left: 18%;
+            right: 18%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            content: '';
+            pointer-events: none;
+          }
+          .art-circles-curatorial-panel > * {
+            position: relative;
+            z-index: 1;
+          }
+          .art-circles-exhibit-index {
+            padding: 4px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.045);
+          }
+          .art-circles-curatorial-title {
+            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.62);
+          }
+        }
+        @media (hover: hover) and (min-width: 768px) {
+          .art-circles-triptych-side .center-focal-card {
+            transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 280ms ease;
+          }
+          .art-circles-triptych-side--explanation .center-focal-card:hover {
+            transform: translateY(-4px) rotateY(-2deg);
+          }
+          .art-circles-triptych-side--artwork .center-focal-card:hover {
+            transform: translateY(-4px) rotateY(2deg);
+          }
+          .art-circles-triptych-side--artwork .center-focal-card img {
+            transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+          }
+          .art-circles-triptych-side--artwork .center-focal-card:hover img {
+            transform: scale(1.035);
+          }
+        }
         @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
           .art-circles-mobile-copy > *,
           .art-circles-mobile-explanation-copy > * {
@@ -312,6 +404,14 @@ export default function ArtCirclesOrbit() {
           .art-circles-mobile-copy > :nth-child(3) { animation-delay: 140ms; }
           .art-circles-mobile-explanation-copy > :nth-child(2) { animation-delay: 70ms; }
           .art-circles-mobile-explanation-copy > :nth-child(3) { animation-delay: 140ms; }
+        }
+        @media (max-width: 767px) {
+          .art-circles-last-exhibit-shortcut {
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+            min-height: 38px;
+            padding: 8px 14px;
+            font-size: 9px;
+          }
         }
       `}</style>
 
@@ -1129,27 +1229,6 @@ export default function ArtCirclesOrbit() {
                   NEXT ›
                 </button>
               </div>
-              {activeIndex >= 2 && activeIndex < total - 1 && (
-                <button
-                  type="button"
-                  onClick={() => goToIndex(total - 1)}
-                  style={{
-                    background: 'rgba(204, 255, 0, 0.1)',
-                    color: '#CCFF00',
-                    border: '1px solid rgba(204, 255, 0, 0.45)',
-                    borderRadius: '999px',
-                    padding: '9px 16px',
-                    fontFamily: "'Space Grotesk', monospace",
-                    fontSize: '10px',
-                    fontWeight: 900,
-                    letterSpacing: '0.06em',
-                    cursor: 'pointer',
-                    minHeight: '40px',
-                  }}
-                >
-                  SKIP TO LAST EXHIBIT ↗
-                </button>
-              )}
             </div>
           ) : (
             /* ── DESKTOP TRIPTYCH (Original 3-Column Studio Layout) ── */
@@ -1170,6 +1249,7 @@ export default function ArtCirclesOrbit() {
             >
               {/* ── 1. LEFT ITEM: ACTIVE DESIGN EXPLANATION CARD ── */}
               <div
+                className="art-circles-triptych-side art-circles-triptych-side--explanation"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -1231,6 +1311,7 @@ export default function ArtCirclesOrbit() {
 
               {/* ── 2. CENTER ITEM: CURATORIAL TEXT BLOCK WITH FRAMING RULES ── */}
               <div
+                className="art-circles-curatorial-panel"
                 style={{
                   width: '320px',
                   textAlign: 'center',
@@ -1246,12 +1327,13 @@ export default function ArtCirclesOrbit() {
                 <div style={{ width: '100%', height: '1px', background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 20%, rgba(255, 255, 255, 0.22) 80%, transparent 100%)' }} />
 
                 {/* Step / Category Tag */}
-                <div style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '10px', fontWeight: 900, color: currentProject.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                <div className="art-circles-exhibit-index" style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '10px', fontWeight: 900, color: currentProject.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                   EXHIBIT {currentProject.number} / {total}
                 </div>
 
                 {/* Title */}
                 <h3
+                  className="art-circles-curatorial-title"
                   style={{
                     fontFamily: "'Space Grotesk', system-ui, sans-serif",
                     fontSize: '23px',
@@ -1264,11 +1346,6 @@ export default function ArtCirclesOrbit() {
                 >
                   {currentProject.title}
                 </h3>
-
-                {/* Curated By attribution */}
-                <div style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '9.5px', color: '#94A3B8', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                  CURATED BY HOWVAIBHAV &bull; {currentProject.category}
-                </div>
 
                 {/* Curatorial Rationale Paragraph */}
                 <p
@@ -1328,34 +1405,13 @@ export default function ArtCirclesOrbit() {
                 >
                   <span style={{ transform: 'translateY(-0.5px)' }}>↗</span>
                 </button>
-                {activeIndex >= 2 && activeIndex < total - 1 && (
-                  <button
-                    type="button"
-                    onClick={() => goToIndex(total - 1)}
-                    style={{
-                      background: 'rgba(204, 255, 0, 0.1)',
-                      color: '#CCFF00',
-                      border: '1px solid rgba(204, 255, 0, 0.45)',
-                      borderRadius: '999px',
-                      padding: '8px 14px',
-                      fontFamily: "'Space Grotesk', monospace",
-                      fontSize: '9px',
-                      fontWeight: 900,
-                      letterSpacing: '0.05em',
-                      cursor: 'pointer',
-                      minHeight: '36px',
-                    }}
-                  >
-                    SKIP TO LAST EXHIBIT ↗
-                  </button>
-                )}
-
                 {/* Bottom Horizontal Rule Line */}
                 <div style={{ width: '100%', height: '1px', background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 20%, rgba(255, 255, 255, 0.22) 80%, transparent 100%)' }} />
               </div>
 
               {/* ── 3. RIGHT ITEM: ACTIVE DESIGN ARTWORK PLATE ── */}
               <div
+                className="art-circles-triptych-side art-circles-triptych-side--artwork"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -1395,6 +1451,15 @@ export default function ArtCirclesOrbit() {
                 </div>
               </div>
             </div>
+          )}
+          {activeIndex >= 2 && activeIndex < total - 1 && (
+            <button
+              type="button"
+              className="art-circles-last-exhibit-shortcut"
+              onClick={() => goToIndex(total - 1)}
+            >
+              SKIP TO LAST EXHIBIT <span aria-hidden="true">↗</span>
+            </button>
           )}
         </div>
 
