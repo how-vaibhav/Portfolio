@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useModeTransition } from '../context/ModeTransitionContext';
 import DesignAnatomy from '../components/Design/DesignAnatomy';
 import HowVaibhavStory from '../components/Design/HowVaibhavStory';

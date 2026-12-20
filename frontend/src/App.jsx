@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
 import { ModeTransitionProvider } from './context/ModeTransitionContext';
 import ModeTransitionOverlay from './components/Transitions/ModeTransitionOverlay';

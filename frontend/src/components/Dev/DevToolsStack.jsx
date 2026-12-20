@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Marquee } from '../ui/marquee';
 import { PixelImage } from '../ui/pixel-image';

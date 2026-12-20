@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { soundFX } from '../Design/soundFX';
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import useResponsive from './useResponsive';

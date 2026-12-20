@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { soundFX } from './soundFX';
 
 /**
@@ -391,7 +391,7 @@ export default function HowVaibhavStory() {
             max-width: 100% !important;
           }
           .story-portrait-frame {
-            aspect-ratio: 1 / 1 !important;
+            aspect-ratio: 1.12 / 1 !important;
           }
           .tools-dock-row {
             padding: 12px 2px 20px !important;

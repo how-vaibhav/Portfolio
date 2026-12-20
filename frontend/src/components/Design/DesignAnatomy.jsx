@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { soundFX } from './soundFX';
 import {
   Doodle_NeonLightningBolt,
@@ -170,7 +170,7 @@ const ANATOMY_NODES = [
   {
     id: 'node-a',
     targetLetters: ['a'],
-    letterIndex: [4, 8],
+    letterIndex: [8], // Anchor the Architecture & Apex connector to the second "a".
     letterSymbol: 'A',
     badge: '07 // A · ARCHITECTURE',
     title: 'Architecture & Apex',

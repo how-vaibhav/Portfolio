@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, animate } from 'motion/react';
 import { PixelImage } from '../ui/pixel-image';
 import { MorphingText } from '../ui/MorphingText';

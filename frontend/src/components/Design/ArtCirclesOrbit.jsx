@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { ART_CIRCLES_PROJECTS } from './artCirclesData';
 import { soundFX } from './soundFX';
 
@@ -235,6 +235,8 @@ export default function ArtCirclesOrbit() {
   };
 
   const currentProject = ART_CIRCLES_PROJECTS[Math.round(activeIndex)] || ART_CIRCLES_PROJECTS[0];
+  const titleParts = currentProject.title.split('//');
+  const nativeTitle = titleParts.slice(1).join('//').trim();
 
   // Keep the active category in sync with the current design.
   const currentCat = (currentProject.category || '').toUpperCase();
@@ -391,6 +393,34 @@ export default function ArtCirclesOrbit() {
           }
         }
         @media (min-width: 1024px) {
+          .art-circles-curatorial-title {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+          }
+          .art-circles-title-primary {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-size: clamp(17px, 1.65vw, 22px);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+          }
+          .art-circles-title-divider {
+            color: rgba(255, 255, 255, 0.38);
+            font-family: 'Space Grotesk', monospace;
+            font-size: 9px;
+            line-height: 1;
+            letter-spacing: 0.2em;
+          }
+          .art-circles-title-native {
+            font-family: 'Noto Serif Devanagari', 'Rozha One', serif;
+            font-size: clamp(16px, 1.45vw, 19px);
+            font-weight: 600;
+            line-height: 1.55;
+            letter-spacing: 0;
+            text-wrap: balance;
+          }
           .art-circles-center-triptych > .art-circles-triptych-side .center-focal-card {
             width: 220px !important;
             height: 220px !important;
@@ -1295,6 +1325,7 @@ export default function ArtCirclesOrbit() {
                 {/* Title */}
                 <h3
                   className="art-circles-curatorial-title"
+                  aria-label={currentProject.title}
                   style={{
                     fontFamily: "'Space Grotesk', system-ui, sans-serif",
                     fontSize: '23px',
@@ -1305,7 +1336,15 @@ export default function ArtCirclesOrbit() {
                     margin: 0,
                   }}
                 >
-                  {currentProject.title}
+                  {nativeTitle ? (
+                    <>
+                      <span className="art-circles-title-primary">{titleParts[0].trim()}</span>
+                      <span className="art-circles-title-divider" aria-hidden="true">//</span>
+                      <span className="art-circles-title-native" style={{ color: currentProject.color }}>
+                        {nativeTitle}
+                      </span>
+                    </>
+                  ) : currentProject.title}
                 </h3>
 
                 {/* Curatorial Rationale Paragraph */}
