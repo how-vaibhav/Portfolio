@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { soundFX } from './soundFX';
 import {
   Doodle_NeonLightningBolt,
@@ -440,9 +440,12 @@ const HERO_FONT = {
 
 export default function DesignAnatomy() {
   const sectionRef    = useRef(null);
+  const stageRef = useRef(null);
+  const laserSvgRef = useRef(null);
   const [isVisible, setIsVisible]       = useState(false);
   const [activeNodeId, setActiveNodeId] = useState(null);
   const [isCompact, setIsCompact] = useState(typeof window !== 'undefined' && window.innerWidth <= 959);
+  const [compactGeometry, setCompactGeometry] = useState({});
   const [mobileIndex, setMobileIndex]   = useState(0);
   const [lightboxNode, setLightboxNode] = useState(null); // Fullscreen uncropped HD modal
 
@@ -523,6 +526,78 @@ export default function DesignAnatomy() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useLayoutEffect(() => {
+    if (!isCompact) {
+      setCompactGeometry((current) => Object.keys(current).length ? {} : current);
+      return;
+    }
+    if (!stageRef.current || !laserSvgRef.current) return;
+
+    let active = true;
+    const stage = stageRef.current;
+    const svg = laserSvgRef.current;
+
+    const updateGeometry = () => {
+      if (!active) return;
+
+      const svgBounds = svg.getBoundingClientRect();
+      if (!svgBounds.width || !svgBounds.height) return;
+
+      const toSvgPoint = (x, y) => ({
+        x: Math.round(((x - svgBounds.left) / svgBounds.width) * 1200 * 10) / 10,
+        y: Math.round(((y - svgBounds.top) / svgBounds.height) * 900 * 10) / 10,
+      });
+
+      const nextGeometry = {};
+      ANATOMY_NODES.forEach((node) => {
+        const card = stage.querySelector(`[data-anatomy-card="${node.id}"]`);
+        const letter = stage.querySelector(`[data-anatomy-letter-index="${node.letterIndex[0]}"]`);
+        if (!card || !letter) return;
+
+        const cardBounds = card.getBoundingClientRect();
+        const letterBounds = letter.getBoundingClientRect();
+        const cardIsAbove = node.originPoint.y < 450;
+        const originPoint = toSvgPoint(
+          cardBounds.left + cardBounds.width / 2,
+          cardIsAbove ? cardBounds.bottom : cardBounds.top
+        );
+        const anchorPoint = toSvgPoint(
+          letterBounds.left + letterBounds.width / 2,
+          cardIsAbove ? letterBounds.top : letterBounds.bottom
+        );
+        const verticalDistance = anchorPoint.y - originPoint.y;
+
+        nextGeometry[node.id] = {
+          originPoint,
+          anchorPoint,
+          pathD: `M ${originPoint.x},${originPoint.y} C ${originPoint.x},${originPoint.y + verticalDistance * 0.52} ${anchorPoint.x},${anchorPoint.y - verticalDistance * 0.52} ${anchorPoint.x},${anchorPoint.y}`,
+        };
+      });
+
+      setCompactGeometry((current) => {
+        const unchanged = ANATOMY_NODES.every(
+          (node) => current[node.id]?.pathD === nextGeometry[node.id]?.pathD
+        );
+        return unchanged ? current : nextGeometry;
+      });
+    };
+
+    updateGeometry();
+    const observer = new ResizeObserver(updateGeometry);
+    observer.observe(stage);
+    observer.observe(svg);
+    stage.querySelectorAll('[data-anatomy-card], [data-anatomy-letter-index]').forEach((element) => {
+      observer.observe(element);
+    });
+    window.addEventListener('resize', updateGeometry);
+
+    return () => {
+      active = false;
+      observer.disconnect();
+      window.removeEventListener('resize', updateGeometry);
+    };
+  }, [activeNodeId, isCompact]);
+
   return (
     <section
       ref={sectionRef}
@@ -548,6 +623,7 @@ export default function DesignAnatomy() {
 
       {/* ─── SVG CONNECTOR LAYER (Curved Architectural Laser Pathways — Zero Overlap) ─── */}
       <svg
+        ref={laserSvgRef}
         className="anatomy-laser-svg"
         viewBox="0 0 1200 900"
         preserveAspectRatio={isCompact ? 'none' : 'xMidYMid meet'}
@@ -584,12 +660,16 @@ export default function DesignAnatomy() {
           const isTargeted = activeNodeId === node.id;
           const strokeWidth = isTargeted ? 3.2 : 1.7;
           const strokeOpacity = isTargeted ? 1 : activeNodeId ? 0.2 : 0.72;
+          const geometry = isCompact ? compactGeometry[node.id] : null;
+          const pathD = geometry?.pathD ?? node.pathD;
+          const originPoint = geometry?.originPoint ?? node.originPoint;
+          const anchorPoint = geometry?.anchorPoint ?? node.anchorPoint;
 
           return (
             <g key={node.id}>
               {/* Outer Ambient Glow Halo */}
               <path
-                d={node.pathD}
+                d={pathD}
                 stroke={node.color}
                 strokeWidth={isTargeted ? 8 : 4.5}
                 fill="none"
@@ -605,7 +685,7 @@ export default function DesignAnatomy() {
 
               {/* Core Crisp Laser Filament */}
               <path
-                d={node.pathD}
+                d={pathD}
                 stroke={node.color}
                 strokeWidth={strokeWidth}
                 fill="none"
@@ -623,7 +703,7 @@ export default function DesignAnatomy() {
               {isVisible && (
                 <circle r={isTargeted ? 3.5 : 2.5} fill="#FFFFFF" filter="url(#pulseGlow)" opacity={isTargeted ? 1 : 0.85}>
                   <animateMotion
-                    path={node.pathD}
+                    path={pathD}
                     dur={node.flowSpeed || '4.5s'}
                     repeatCount="indefinite"
                   />
@@ -631,10 +711,10 @@ export default function DesignAnatomy() {
               )}
 
               {/* Origin Connection Pin Dot at Card Anchor */}
-              {isVisible && node.originPoint && (
+              {isVisible && originPoint && (
                 <circle
-                  cx={node.originPoint.x}
-                  cy={node.originPoint.y}
+                  cx={originPoint.x}
+                  cy={originPoint.y}
                   r={isTargeted ? 4.5 : 3}
                   fill={node.color}
                   stroke="#FFFFFF"
@@ -648,8 +728,8 @@ export default function DesignAnatomy() {
                 <g>
                   {/* Expanding Breathing Pulse Ring */}
                   <circle
-                    cx={node.anchorPoint.x}
-                    cy={node.anchorPoint.y}
+                    cx={anchorPoint.x}
+                    cy={anchorPoint.y}
                     r={isTargeted ? 8 : 5}
                     fill="none"
                     stroke={node.color}
@@ -672,8 +752,8 @@ export default function DesignAnatomy() {
 
                   {/* Core Target Center Dot */}
                   <circle
-                    cx={node.anchorPoint.x}
-                    cy={node.anchorPoint.y}
+                    cx={anchorPoint.x}
+                    cy={anchorPoint.y}
                     r={isTargeted ? 5.5 : 3.5}
                     fill={node.color}
                     stroke="#FFFFFF"
@@ -690,6 +770,7 @@ export default function DesignAnatomy() {
 
       {/* ─── RESPONSIVE SCATTERED STAGE ─── */}
       <div
+        ref={stageRef}
         className="anatomy-desktop-stage"
         style={{
           position: 'relative',
@@ -805,7 +886,7 @@ export default function DesignAnatomy() {
         `}</style>
 
         {/* ─── CARD 1: Top Left (H - Hierarchy & Height) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--top-left" style={{ position: 'absolute', top: '40px', left: '40px', zIndex: 25 }}>
+        <div data-anatomy-card="node-h" className="anatomy-scatter-card anatomy-scatter-card--top-left" style={{ position: 'absolute', top: '40px', left: '40px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[0]}
             activeNodeId={activeNodeId}
@@ -817,7 +898,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 2: Top Center (V - Vector Craft & Volume) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--top-center" style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div data-anatomy-card="node-v" className="anatomy-scatter-card anatomy-scatter-card--top-center" style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[1]}
             activeNodeId={activeNodeId}
@@ -829,7 +910,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 3: Top Right (B - Baseline & Bold Stems) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--top-right" style={{ position: 'absolute', top: '40px', right: '40px', zIndex: 25 }}>
+        <div data-anatomy-card="node-b" className="anatomy-scatter-card anatomy-scatter-card--top-right" style={{ position: 'absolute', top: '40px', right: '40px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[2]}
             activeNodeId={activeNodeId}
@@ -883,6 +964,7 @@ export default function DesignAnatomy() {
               return (
                 <span
                   key={idx}
+                  data-anatomy-letter-index={idx}
                   onMouseEnter={() => {
                     try { soundFX.playTick(); } catch {}
                     setActiveNodeId(item.nodeId);
@@ -945,7 +1027,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 4: Bottom Left (O - Optical Balance & Orbit) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-left" style={{ position: 'absolute', bottom: '40px', left: '20px', zIndex: 25 }}>
+        <div data-anatomy-card="node-o" className="anatomy-scatter-card anatomy-scatter-card--bottom-left" style={{ position: 'absolute', bottom: '40px', left: '20px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[3]}
             activeNodeId={activeNodeId}
@@ -957,7 +1039,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 5: Bottom Mid-Left (W - Weight & White Space) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-left" style={{ position: 'absolute', bottom: '25px', left: '29%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div data-anatomy-card="node-w" className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-left" style={{ position: 'absolute', bottom: '25px', left: '29%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[4]}
             activeNodeId={activeNodeId}
@@ -969,7 +1051,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 6: Bottom Mid-Right (I - Identity & Ink Precision) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-right" style={{ position: 'absolute', bottom: '25px', left: '71%', transform: 'translateX(-50%)', zIndex: 25 }}>
+        <div data-anatomy-card="node-i" className="anatomy-scatter-card anatomy-scatter-card--bottom-mid-right" style={{ position: 'absolute', bottom: '25px', left: '71%', transform: 'translateX(-50%)', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[5]}
             activeNodeId={activeNodeId}
@@ -981,7 +1063,7 @@ export default function DesignAnatomy() {
         </div>
 
         {/* ─── CARD 7: Bottom Right (A - Architecture & Apex) ─── */}
-        <div className="anatomy-scatter-card anatomy-scatter-card--bottom-right" style={{ position: 'absolute', bottom: '40px', right: '20px', zIndex: 25 }}>
+        <div data-anatomy-card="node-a" className="anatomy-scatter-card anatomy-scatter-card--bottom-right" style={{ position: 'absolute', bottom: '40px', right: '20px', zIndex: 25 }}>
           <AnatomyCard
             node={ANATOMY_NODES[6]}
             activeNodeId={activeNodeId}

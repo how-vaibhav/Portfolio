@@ -20,8 +20,22 @@ import '../components/Design/design.css';
 export default function DesignPage() {
   const { transitionTo } = useModeTransition();
   const [devBtnHovered, setDevBtnHovered] = useState(false);
+  const [isIntroLoading, setIsIntroLoading] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [isIntroLoaderExiting, setIsIntroLoaderExiting] = useState(false);
   const footerRef = useRef(null);
   const [footerHeight, setFooterHeight] = useState(0);
+
+  useEffect(() => {
+    if (!isIntroLoading) return undefined;
+    const exitTimer = window.setTimeout(() => setIsIntroLoaderExiting(true), 500);
+    const removeTimer = window.setTimeout(() => setIsIntroLoading(false), 760);
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [isIntroLoading]);
 
   useEffect(() => {
     if (!footerRef.current) return;
@@ -80,6 +94,7 @@ export default function DesignPage() {
   return (
     <div className="design-page-root">
       <main
+        aria-busy={isIntroLoading}
         style={{
           position: 'relative',
           zIndex: 10,
@@ -228,6 +243,20 @@ export default function DesignPage() {
           </span>
         </button>
       </aside>
+
+      {isIntroLoading && (
+        <div className={`design-intro-loader${isIntroLoaderExiting ? ' is-exiting' : ''}`} role="status" aria-label="Loading design portfolio">
+          <div className="design-intro-loader__emblem" aria-hidden="true">
+            <span>HV</span>
+            <i />
+          </div>
+          <p className="design-intro-loader__wordmark">HowVaibhav</p>
+          <span className="design-intro-loader__caption">PREPARING THE DESIGN ARCHIVE</span>
+          <div className="design-intro-loader__track" aria-hidden="true">
+            <span />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

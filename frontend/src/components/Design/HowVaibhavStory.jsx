@@ -357,6 +357,9 @@ export default function HowVaibhavStory() {
           .story-polaroid-wrap {
             max-width: 100% !important;
           }
+          .story-portrait-frame {
+            aspect-ratio: 8 / 9 !important;
+          }
           .tools-dock-row {
             padding: 12px 2px 20px !important;
           }
