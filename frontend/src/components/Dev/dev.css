@@ -241,6 +241,15 @@
   background: rgba(37,85,255,0.05);
 }
 
+.dev-design-mode-btn:focus {
+  outline: none;
+}
+
+.dev-design-mode-btn:focus-visible {
+  outline: 2px solid var(--dev-lime);
+  outline-offset: 3px;
+}
+
 
 /* Responsive Mobile Customization for Design Mode Button */
 @media (max-width: 640px) {

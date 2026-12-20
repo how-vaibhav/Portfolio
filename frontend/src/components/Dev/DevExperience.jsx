@@ -10,7 +10,7 @@ const TIMELINE_DATA = [
     role: 'Digital Design & Media',
     tag: 'Foundation',
     desc: 'Focused on creative fundamentals, mastering video editing, photo manipulation, and visual design.',
-    skills: ['Premiere Pro', 'Photoshop', 'Video Editing', 'Visual Design'],
+    skills: ['Photoshop', 'Video Editing', 'Visual Design'],
     highlightColor: '#CCFF00', // Lime
     threshold: 0.15,
   },
@@ -154,7 +154,7 @@ export default function DevExperience() {
           >
             <span>✦ CAREER & EVOLUTION</span>
             <span style={{ color: 'rgba(255, 255, 255, 0.4)' }}>|</span>
-            <span style={{ color: '#ffffff' }}>2022 — 2027</span>
+            <span style={{ color: '#ffffff' }}>2022 — PRESENT</span>
           </div>
 
           <h2

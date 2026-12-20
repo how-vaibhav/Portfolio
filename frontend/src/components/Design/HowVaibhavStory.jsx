@@ -253,7 +253,7 @@ export default function HowVaibhavStory() {
           display: none;
         }
         .story-polaroid {
-          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, filter 0.28s ease;
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
           user-select: none;
           cursor: pointer;
         }
@@ -422,11 +422,9 @@ export default function HowVaibhavStory() {
               border: 'none',
               borderRadius: 0,
               padding: 0,
-              boxShadow: polaroidHovered
-                ? '0 28px 60px rgba(0, 0, 0, 0.58), 0 0 42px rgba(0, 210, 255, 0.16)'
-                : '0 24px 48px rgba(0, 0, 0, 0.42)',
+              boxShadow: 'none',
               transform: polaroidHovered ? 'rotate(0deg) translateY(-6px) scale(1.015)' : 'rotate(-2deg)',
-              transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease',
+              transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
               display: 'flex',
               flexDirection: 'column',
               gap: '18px',
@@ -443,7 +441,10 @@ export default function HowVaibhavStory() {
                 overflow: 'hidden',
                 background: '#04060A',
                 border: '1px solid rgba(255, 255, 255, 0.16)',
-                boxShadow: '0 0 0 7px rgba(255, 255, 255, 0.025), inset 0 0 40px rgba(0, 0, 0, 0.35)',
+                boxShadow: polaroidHovered
+                  ? '0 0 0 7px rgba(0, 210, 255, 0.05), 0 20px 46px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 210, 255, 0.12), inset 0 0 40px rgba(0, 0, 0, 0.35)'
+                  : '0 0 0 7px rgba(255, 255, 255, 0.025), 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(0, 0, 0, 0.35)',
+                transition: 'box-shadow 0.45s ease',
               }}
             >
               {/* Soft print-like color wash */}

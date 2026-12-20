@@ -236,13 +236,8 @@ export default function ArtCirclesOrbit() {
 
   const currentProject = ART_CIRCLES_PROJECTS[Math.round(activeIndex)] || ART_CIRCLES_PROJECTS[0];
 
-  // Derive category counts and current design's position within its category
+  // Keep the active category in sync with the current design.
   const currentCat = (currentProject.category || '').toUpperCase();
-  const categoryProjects = ART_CIRCLES_PROJECTS.filter(
-    (p) => (p.category || '').toUpperCase() === currentCat
-  );
-  const currentCatIndex = Math.max(0, categoryProjects.findIndex((p) => p.id === currentProject.id));
-  const totalInCat = categoryProjects.length;
 
   const CATEGORY_COUNTS = {
     ALL: total,
@@ -395,6 +390,44 @@ export default function ArtCirclesOrbit() {
             transform: scale(1.035);
           }
         }
+        @media (min-width: 1024px) {
+          .art-circles-center-triptych > .art-circles-triptych-side .center-focal-card {
+            width: 220px !important;
+            height: 220px !important;
+          }
+          .art-circles-center-triptych .art-circles-curatorial-panel {
+            width: 340px !important;
+          }
+          .art-circles-left-telemetry,
+          .art-circles-right-telemetry {
+            width: 220px !important;
+            max-width: 220px !important;
+          }
+          .art-circles-current-concept {
+            border-radius: 14px !important;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+          }
+          .art-circles-category-index > button {
+            min-height: 29px;
+            padding: 5px 9px !important;
+            border-radius: 8px !important;
+          }
+          .art-circles-plate-sequence {
+            padding: 10px 12px !important;
+            border-radius: 12px !important;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(11, 15, 25, 0.82)) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+          }
+          .art-circles-plate-grid {
+            gap: 5px !important;
+          }
+          .art-circles-plate-grid button {
+            height: 16px !important;
+            border-radius: 3px !important;
+          }
+        }
         @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
           .art-circles-mobile-copy > *,
           .art-circles-mobile-explanation-copy > * {
@@ -495,6 +528,7 @@ export default function ArtCirclesOrbit() {
               ═══════════════════════════════════════════════════════════════ */}
           {!isMobile && (
             <div
+              className="art-circles-left-telemetry"
               style={{
                 position: 'absolute',
                 left: 'clamp(14px, 2.5vw, 42px)',
@@ -508,68 +542,32 @@ export default function ArtCirclesOrbit() {
                 maxWidth: '210px',
               }}
             >
-              {/* Telemetry Header: Tailored directly to EACH Active Design */}
+              {/* Current work label and rotation telemetry */}
               <div
-                style={{
-                  padding: '9px 12px',
-                  borderRadius: '10px',
-                  background: 'rgba(11, 15, 25, 0.88)',
-                  border: `1.5px solid ${currentProject.color}45`,
-                  boxShadow: `0 8px 24px rgba(0,0,0,0.65), 0 0 18px ${currentProject.color}15`,
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                  transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span
-                      style={{
-                        width: '6px',
-                        height: '6px',
-                        borderRadius: '50%',
-                        background: currentProject.color,
-                        boxShadow: `0 0 8px ${currentProject.color}`,
-                        transition: 'background 0.25s ease, box-shadow 0.25s ease',
-                      }}
-                    />
-                    <span
-                      style={{
-                        fontFamily: "'Space Grotesk', monospace",
-                        fontSize: '9px',
-                        fontWeight: 900,
-                        color: currentProject.color,
-                        letterSpacing: '0.12em',
-                        textTransform: 'uppercase',
-                        transition: 'color 0.25s ease',
-                      }}
-                    >
-                      EXHIBIT {currentProject.number} // {currentProject.category.toUpperCase()}
-                    </span>
-                  </div>
-                  <span
-                    style={{
-                      fontFamily: "'Space Grotesk', monospace",
-                      fontSize: '8px',
-                      color: '#94A3B8',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {currentCatIndex + 1}/{totalInCat}
-                  </span>
-                </div>
-
-                <div
+                  className="art-circles-current-concept"
                   style={{
-                    fontFamily: "'Space Grotesk', system-ui, sans-serif",
-                    fontSize: '11.5px',
-                    fontWeight: 800,
-                    color: '#FFFFFF',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    lineHeight: 1.25,
+                    padding: '9px 12px',
+                    borderRadius: '10px',
+                    background: 'rgba(11, 15, 25, 0.88)',
+                    border: `1.5px solid ${currentProject.color}45`,
+                    boxShadow: `0 8px 24px rgba(0,0,0,0.65), 0 0 18px ${currentProject.color}15`,
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
                   }}
+              >
+                  <div
+                    style={{
+                      fontFamily: "'Space Grotesk', system-ui, sans-serif",
+                      fontSize: '11.5px',
+                      fontWeight: 800,
+                      color: '#FFFFFF',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      lineHeight: 1.25,
+                      marginBottom: '5px',
+                    }}
                   title={currentProject.title}
                 >
                   {currentProject.title.split('//')[0].trim()}
@@ -594,7 +592,7 @@ export default function ArtCirclesOrbit() {
               </div>
 
               {/* Quick Category Jump & Cycle Index (Strictly 1 Active Category per Design) */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div className="art-circles-category-index" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 2px' }}>
                   <span style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '7.5px', color: '#64748B', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                     Curatorial Index
@@ -674,6 +672,7 @@ export default function ArtCirclesOrbit() {
               ═══════════════════════════════════════════════════════════════ */}
           {!isMobile && (
             <div
+              className="art-circles-right-telemetry"
               style={{
                 position: 'absolute',
                 right: 'clamp(14px, 2.5vw, 42px)',
@@ -687,47 +686,9 @@ export default function ArtCirclesOrbit() {
                 maxWidth: '210px',
               }}
             >
-              {/* Telemetry Header */}
-              <div
-                style={{
-                  padding: '8px 12px',
-                  borderRadius: '10px',
-                  background: 'rgba(11, 15, 25, 0.85)',
-                  border: `1.5px solid ${currentProject.color}45`,
-                  boxShadow: `0 8px 24px rgba(0,0,0,0.6), 0 0 16px ${currentProject.color}15`,
-                  transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                  <span
-                    style={{
-                      width: '6px',
-                      height: '6px',
-                      borderRadius: '50%',
-                      background: currentProject.color,
-                      boxShadow: `0 0 6px ${currentProject.color}`,
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontFamily: "'Space Grotesk', monospace",
-                      fontSize: '9px',
-                      fontWeight: 900,
-                      color: currentProject.color,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    02 // ARTWORK PLATES
-                  </span>
-                </div>
-                <div style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '11px', fontWeight: 800, color: '#FFFFFF' }}>
-                  EXHIBIT {currentProject.number} / {total}
-                </div>
-              </div>
-
               {/* 35-Exhibit Visual Matrix Dots */}
               <div
+                className="art-circles-plate-sequence"
                 style={{
                   padding: '8px 10px',
                   borderRadius: '8px',
@@ -738,7 +699,7 @@ export default function ArtCirclesOrbit() {
                 <div style={{ fontFamily: "'Space Grotesk', monospace", fontSize: '7.5px', color: '#64748B', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '6px' }}>
                   Plate Sequence
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px' }}>
+                <div className="art-circles-plate-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px' }}>
                   {ART_CIRCLES_PROJECTS.map((p, idx) => {
                     const isCur = Math.round(activeIndex) === idx;
                     return (

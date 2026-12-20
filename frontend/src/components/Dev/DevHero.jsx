@@ -44,9 +44,9 @@ export default function DevHero() {
   const imgX = useTransform(sx, v => v * 0.1);
   const imgY = useTransform(sy, v => v * 0.1);
 
-  const projects = useCountUp(10, 0.9);
+  const projects = useCountUp(12, 0.9);
   const clients = useCountUp(5, 1.1);
-  const years = useCountUp(5, 1.3);
+  const years = useCountUp(6, 1.3);
 
   /* requestAnimationFrame throttled mousemove to cap at 60fps and avoid main-thread blocking */
   const onMouseMove = useCallback((e) => {

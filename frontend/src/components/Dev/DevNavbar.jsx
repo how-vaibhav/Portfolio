@@ -187,9 +187,10 @@ export default function DevNavbar() {
               fontWeight: 900,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              boxShadow: isMobile
-                ? '0 0 16px rgba(0, 210, 255, 0.4)'
-                : '0 2px 18px rgba(0, 210, 255, 0.5)',
+              boxShadow: isMobile ? '0 0 16px rgba(0, 210, 255, 0.4)' : 'none',
+              filter: isMobile
+                ? 'none'
+                : 'drop-shadow(0 2px 7px rgba(0, 210, 255, 0.28))',
               border: isMobile
                 ? '1.5px solid rgba(0, 210, 255, 0.65)'
                 : '1px solid rgba(255, 255, 255, 0.45)',
@@ -204,13 +205,19 @@ export default function DevNavbar() {
               e.currentTarget.style.transform = isMobile ? 'scale(1.12)' : 'scale(1.06)';
               e.currentTarget.style.boxShadow = isMobile
                 ? '0 0 24px rgba(0, 210, 255, 0.8)'
-                : '0 4px 26px rgba(0, 210, 255, 0.8), 0 0 12px rgba(0, 210, 255, 0.5)';
+                : 'none';
+              e.currentTarget.style.filter = isMobile
+                ? 'none'
+                : 'drop-shadow(0 3px 9px rgba(0, 210, 255, 0.4))';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'scale(1)';
               e.currentTarget.style.boxShadow = isMobile
                 ? '0 0 16px rgba(0, 210, 255, 0.4)'
-                : '0 2px 18px rgba(0, 210, 255, 0.5)';
+                : 'none';
+              e.currentTarget.style.filter = isMobile
+                ? 'none'
+                : 'drop-shadow(0 2px 7px rgba(0, 210, 255, 0.28))';
             }}
             title="Open Graphic Design Portfolio (Cinematic Transition)"
             aria-label="Switch to Graphic Design Mode"
